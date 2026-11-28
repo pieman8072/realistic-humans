@@ -1,0 +1,36 @@
+name: Inspect vanilla seraph assets
+on:
+  push:
+    branches: ["ci/inspect"]
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download server
+        run: |
+          curl -fsSL https://api.vintagestory.at/stable.json -o stable.json
+          V=$(jq -r 'keys_unsorted[0]' stable.json)
+          URL=$(jq -r --arg v "$V" '.[$v].linuxserver.urls.cdn' stable.json)
+          mkdir vs && curl -fsSL "$URL" | tar -xz -C vs
+          echo "V=$V" >> $GITHUB_ENV
+      - name: Collect
+        run: |
+          A=$(dirname $(find vs -path '*assets/game/entities' -type d | head -1))
+          mkdir -p out/shapes out/textures out/entities
+          cp -r $A/shapes/entity/humanoid/seraph* out/shapes/ || true
+          cp -r $A/shapes/entity/humanoid/seraphskinparts out/shapes/ || true
+          cp -r $A/textures/entity/humanoid/seraph* out/textures/ || true
+          cp -r $A/textures/entity/humanoid/seraphskinparts out/textures/ || true
+          cp $A/entities/humanoid/player.json out/entities/
+          ls -R $A/shapes/entity/humanoid | head -300 > out/humanoid-shapes-tree.txt
+          ls -R $A/textures/entity/humanoid | head -300 > out/humanoid-textures-tree.txt
+          rm -rf out/shapes/seraph/armor out/shapes/seraph/clothing 2>/dev/null || true
+          echo "$V" > out/version.txt
+          du -sh out
+      - name: Push
+        run: |
+          cd out && git init -q && git checkout -q -b ci-inspect-results && git add -A
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "vanilla seraph assets ($V)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-inspect-results
