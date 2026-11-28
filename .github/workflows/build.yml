@@ -98,16 +98,21 @@ jobs:
           echo "VS_CLIENT_ASSETS=$(dirname "$CA")" >> "$GITHUB_ENV"
 
       - name: Check versions (modinfo.json, csproj, CHANGELOG)
-        run: python3 tools/check_versions.py .
+        run: |
+          mkdir -p ci-results
+          set -o pipefail
+          python3 tools/check_versions.py . 2>&1 | tee ci-results/check-versions.log
 
       - name: Validate assets
         run: |
-          pip install --quiet pillow numpy
-          python3 tools/validate_assets.py . "$VINTAGE_STORY" "$VS_CLIENT_ASSETS"
+          set -o pipefail
+          python3 -c "import PIL, numpy" 2>/dev/null || pip install --quiet --break-system-packages pillow numpy
+          python3 tools/validate_assets.py . "$VINTAGE_STORY" "$VS_CLIENT_ASSETS" 2>&1 | tee ci-results/validate.log
 
       - name: Build and package
         run: |
-          dotnet build RealisticHumans.csproj -c Release -warnaserror
+          set -o pipefail
+          dotnet build RealisticHumans.csproj -c Release -warnaserror 2>&1 | tee ci-results/build.log
           VER=$(jq -r .version modinfo.json)
           echo "MOD_ZIP=bin/Release/${MODID}_${VER}.zip" >> "$GITHUB_ENV"
 
