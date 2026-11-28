@@ -13,7 +13,11 @@ jobs:
           curl -fsSL https://api.vintagestory.at/stable.json -o stable.json
           V=$(jq -r 'keys_unsorted[0]' stable.json)
           URL=$(jq -r --arg v "$V" '.[$v].linuxserver.urls.cdn' stable.json)
-          mkdir vs && curl -fsSL "$URL" | tar -xz -C vs
+          jq --arg v "$V" '.[$v] | with_entries(.value |= .urls.cdn)' stable.json
+          CURL=$(jq -r --arg v "$V" '.[$v] | to_entries[] | select(.key|test("linux";"i")) | select(.key|test("server";"i")|not) | .value.urls.cdn' stable.json | grep -i 'tar.gz' | head -1)
+          [ -z "$CURL" ] && CURL="https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${V}.tar.gz"
+          echo "client: $CURL"
+          mkdir vs && curl -fsSL "$CURL" | tar -xz -C vs
           echo "V=$V" >> $GITHUB_ENV
       - name: Collect
         run: |
