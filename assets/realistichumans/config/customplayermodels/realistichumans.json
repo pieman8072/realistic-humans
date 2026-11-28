@@ -1,0 +1,1758 @@
+{
+  "male": {
+    "ShapePath": "realistichumans:entity/humanoid/realistichumans/male",
+    "BaseShapeCode": "playermodellib:seraph",
+    "Group": "realistichumans",
+    "Icon": "realistichumans:icons/male",
+    "GroupIcon": "realistichumans:icons/group",
+    "SkinnableParts": [
+      {
+        "code": "baseskin",
+        "type": "texture",
+        "textureTarget": "seraph",
+        "targetSkinParts": [
+          "base",
+          "nose",
+          "ears"
+        ],
+        "overlayTexture": false,
+        "variants": [
+          {
+            "code": "tone01",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone01",
+            "color": 247224208
+          },
+          {
+            "code": "tone02",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone02",
+            "color": 240208184
+          },
+          {
+            "code": "tone03",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone03",
+            "color": 231191162
+          },
+          {
+            "code": "tone04",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone04",
+            "color": 220175141
+          },
+          {
+            "code": "tone05",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone05",
+            "color": 206156120
+          },
+          {
+            "code": "tone06",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone06",
+            "color": 196152109
+          },
+          {
+            "code": "tone07",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone07",
+            "color": 178128092
+          },
+          {
+            "code": "tone08",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone08",
+            "color": 160109075
+          },
+          {
+            "code": "tone09",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone09",
+            "color": 138091061
+          },
+          {
+            "code": "tone10",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone10",
+            "color": 113073049
+          },
+          {
+            "code": "tone11",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone11",
+            "color": 89057039
+          },
+          {
+            "code": "tone12",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/skin-tone12",
+            "color": 67043031
+          }
+        ]
+      },
+      {
+        "code": "eyecolor",
+        "type": "texture",
+        "textureTarget": "playermodellib-iris",
+        "targetSkinParts": [
+          "facialexpression"
+        ],
+        "variants": [
+          {
+            "code": "smokyquartz",
+            "texture": "playermodellib:eyes/smokyquartz"
+          },
+          {
+            "code": "corundum",
+            "texture": "playermodellib:eyes/corundum"
+          },
+          {
+            "code": "black",
+            "texture": "playermodellib:eyes/black"
+          },
+          {
+            "code": "cadmium-orange",
+            "texture": "playermodellib:eyes/cadmium-orange"
+          },
+          {
+            "code": "goldenrod",
+            "texture": "playermodellib:eyes/goldenrod"
+          },
+          {
+            "code": "sand",
+            "texture": "playermodellib:eyes/sand"
+          },
+          {
+            "code": "aquamarine",
+            "texture": "playermodellib:eyes/aquamarine"
+          },
+          {
+            "code": "azure",
+            "texture": "playermodellib:eyes/azure"
+          },
+          {
+            "code": "sapphire",
+            "texture": "playermodellib:eyes/sapphire"
+          },
+          {
+            "code": "phthalo-blue",
+            "texture": "playermodellib:eyes/phthalo-blue"
+          },
+          {
+            "code": "forest-green",
+            "texture": "playermodellib:eyes/forest-green"
+          },
+          {
+            "code": "dark-green",
+            "texture": "playermodellib:eyes/dark-green"
+          },
+          {
+            "code": "malachite",
+            "texture": "playermodellib:eyes/malachite"
+          }
+        ]
+      },
+      {
+        "code": "underwear",
+        "type": "texture",
+        "textureTarget": "seraph",
+        "targetSkinParts": [
+          "base"
+        ],
+        "overlayTexture": true,
+        "overlayMode": "Normal",
+        "useDropDown": true,
+        "variants": [
+          {
+            "code": "briefs",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/underwear-briefs"
+          },
+          {
+            "code": "shorts",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/underwear-shorts"
+          },
+          {
+            "code": "wrap",
+            "texture": "realistichumans:entity/humanoid/realistichumans/male/underwear-wrap"
+          }
+        ]
+      },
+      {
+        "code": "voicetype",
+        "type": "voice",
+        "useDropDown": true,
+        "variants": [
+          {
+            "code": "altoflute",
+            "sound": "game:sounds/voice/altoflute"
+          },
+          {
+            "code": "harmonica",
+            "sound": "game:sounds/voice/harmonica"
+          },
+          {
+            "code": "oboe",
+            "sound": "game:sounds/voice/oboe"
+          },
+          {
+            "code": "clarinet",
+            "sound": "game:sounds/voice/clarinet"
+          },
+          {
+            "code": "accordion",
+            "sound": "game:sounds/voice/accordion"
+          },
+          {
+            "code": "trumpet",
+            "sound": "game:sounds/voice/trumpet"
+          },
+          {
+            "code": "sax",
+            "sound": "game:sounds/voice/sax"
+          },
+          {
+            "code": "tuba",
+            "sound": "game:sounds/voice/tuba"
+          }
+        ]
+      },
+      {
+        "code": "voicepitch",
+        "type": "voice",
+        "useDropDown": true,
+        "variants": [
+          {
+            "code": "verylow"
+          },
+          {
+            "code": "low"
+          },
+          {
+            "code": "medium"
+          },
+          {
+            "code": "high"
+          }
+        ],
+        "colBreak": true
+      },
+      {
+        "code": "hairbase",
+        "type": "shape",
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/hair-base/{code}"
+        },
+        "variants": [
+          {
+            "code": "afro"
+          },
+          {
+            "code": "bald"
+          },
+          {
+            "code": "balding"
+          },
+          {
+            "code": "bowlcut"
+          },
+          {
+            "code": "boxbraids"
+          },
+          {
+            "code": "combed"
+          },
+          {
+            "code": "dreadlocks"
+          },
+          {
+            "code": "dreadlocksdense"
+          },
+          {
+            "code": "indigenousbalding"
+          },
+          {
+            "code": "iroquois"
+          },
+          {
+            "code": "kniaz"
+          },
+          {
+            "code": "layered"
+          },
+          {
+            "code": "longflowing"
+          },
+          {
+            "code": "longcurls"
+          },
+          {
+            "code": "longwithstrands"
+          },
+          {
+            "code": "mediumcurls"
+          },
+          {
+            "code": "mediumlength-bangs"
+          },
+          {
+            "code": "messy"
+          },
+          {
+            "code": "messy2"
+          },
+          {
+            "code": "classic"
+          },
+          {
+            "code": "rows"
+          },
+          {
+            "code": "rowsdense"
+          },
+          {
+            "code": "short"
+          },
+          {
+            "code": "shortcurls"
+          },
+          {
+            "code": "shortcurls2"
+          },
+          {
+            "code": "short-parted"
+          },
+          {
+            "code": "shortspiky"
+          },
+          {
+            "code": "short-trimmed"
+          },
+          {
+            "code": "tonsure"
+          }
+        ]
+      },
+      {
+        "code": "hairextra",
+        "type": "shape",
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/hair-extra/{code}"
+        },
+        "variants": [
+          {
+            "code": "none"
+          },
+          {
+            "code": "backbun"
+          },
+          {
+            "code": "backbuncurls"
+          },
+          {
+            "code": "backbunpuffy"
+          },
+          {
+            "code": "bunboxbraid"
+          },
+          {
+            "code": "braidedup"
+          },
+          {
+            "code": "classicponytail"
+          },
+          {
+            "code": "cobrasidebraids"
+          },
+          {
+            "code": "elaboratestickbun"
+          },
+          {
+            "code": "headsidebraid"
+          },
+          {
+            "code": "largestickbun"
+          },
+          {
+            "code": "knots"
+          },
+          {
+            "code": "neatbraid"
+          },
+          {
+            "code": "ponytail"
+          },
+          {
+            "code": "ponytailcurly"
+          },
+          {
+            "code": "ponytailcrest"
+          },
+          {
+            "code": "rolledbraidwithbun"
+          },
+          {
+            "code": "shortmessybraid"
+          },
+          {
+            "code": "segmentedtopknot"
+          },
+          {
+            "code": "sidebraids"
+          },
+          {
+            "code": "sidebuns"
+          },
+          {
+            "code": "sidebunscurly"
+          },
+          {
+            "code": "sidepuffs"
+          },
+          {
+            "code": "siderolls"
+          },
+          {
+            "code": "skepbun"
+          },
+          {
+            "code": "snood"
+          },
+          {
+            "code": "toproll"
+          },
+          {
+            "code": "backroll"
+          },
+          {
+            "code": "backrollbun"
+          },
+          {
+            "code": "thickroll"
+          },
+          {
+            "code": "fishtailbraid"
+          },
+          {
+            "code": "steppesidetails"
+          },
+          {
+            "code": "steppebraidloop"
+          },
+          {
+            "code": "steppebraids"
+          },
+          {
+            "code": "thicklongfrenchbraid"
+          },
+          {
+            "code": "tiedback"
+          },
+          {
+            "code": "tieddreads"
+          },
+          {
+            "code": "tiedtopknot"
+          },
+          {
+            "code": "topbun"
+          },
+          {
+            "code": "topbuncurly"
+          },
+          {
+            "code": "topbunvoluminous"
+          },
+          {
+            "code": "topknot"
+          },
+          {
+            "code": "unkempt"
+          },
+          {
+            "code": "vikingtopbraid"
+          }
+        ]
+      },
+      {
+        "code": "mustache",
+        "type": "shape",
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/hair-face/{code}"
+        },
+        "variants": [
+          {
+            "code": "none"
+          },
+          {
+            "code": "mst-line01-pencil"
+          },
+          {
+            "code": "mst-line05-seargent"
+          },
+          {
+            "code": "mst-line10-sheriff"
+          },
+          {
+            "code": "mst-line15-eccentric"
+          },
+          {
+            "code": "mst-line20-seagull"
+          },
+          {
+            "code": "mst-u01-horseshoe"
+          },
+          {
+            "code": "mst-u05-stirrups"
+          },
+          {
+            "code": "mst-walrus05-neat"
+          },
+          {
+            "code": "mst-walrus30-fat"
+          },
+          {
+            "code": "mst-whiskbroom"
+          }
+        ]
+      },
+      {
+        "code": "beard",
+        "type": "shape",
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/hair-face/{code}"
+        },
+        "variants": [
+          {
+            "code": "none"
+          },
+          {
+            "code": "brd-stubble"
+          },
+          {
+            "code": "brd-box05-anchor"
+          },
+          {
+            "code": "brd-box01-chincurtain"
+          },
+          {
+            "code": "brd-box07-ducktail"
+          },
+          {
+            "code": "brd-box10-short"
+          },
+          {
+            "code": "brd-box20-full"
+          },
+          {
+            "code": "brd-braid05-single"
+          },
+          {
+            "code": "brd-braid10-double"
+          },
+          {
+            "code": "brd-braid15-triple"
+          },
+          {
+            "code": "brd-chin01-mouche"
+          },
+          {
+            "code": "brd-chin05-chinpatch"
+          },
+          {
+            "code": "brd-chin10-chinpuff"
+          },
+          {
+            "code": "brd-chin15-goatee"
+          },
+          {
+            "code": "brd-chin20-goateehorns"
+          },
+          {
+            "code": "brd-full01-trimmedfull"
+          },
+          {
+            "code": "brd-full05-cleanfull"
+          },
+          {
+            "code": "brd-full10-shaggy"
+          },
+          {
+            "code": "brd-mut05-friendly"
+          },
+          {
+            "code": "brd-mut10-muttonchops"
+          },
+          {
+            "code": "brd-mut15-wildchops"
+          },
+          {
+            "code": "brd-side05-sideburns"
+          },
+          {
+            "code": "brd-side15-sidewhiskers"
+          },
+          {
+            "code": "brd-wisp10-wiseman"
+          }
+        ]
+      },
+      {
+        "code": "haircolor",
+        "type": "texture",
+        "textureTarget": "hair",
+        "textureTemplate": "game:entity/humanoid/seraphskinparts/hair/{code}",
+        "variants": [
+          {
+            "code": "lightgray"
+          },
+          {
+            "code": "silverchalice"
+          },
+          {
+            "code": "slategray"
+          },
+          {
+            "code": "eerieblack"
+          },
+          {
+            "code": "mossgreen"
+          },
+          {
+            "code": "seagreen"
+          },
+          {
+            "code": "wintergreendream"
+          },
+          {
+            "code": "steelblue"
+          },
+          {
+            "code": "queenblue"
+          },
+          {
+            "code": "indigodye"
+          },
+          {
+            "code": "heliotropegray"
+          },
+          {
+            "code": "palatinatepurple"
+          },
+          {
+            "code": "darkpurple"
+          },
+          {
+            "code": "wheat"
+          },
+          {
+            "code": "ecru"
+          },
+          {
+            "code": "sanddune"
+          },
+          {
+            "code": "harvestgold"
+          },
+          {
+            "code": "cordovan"
+          },
+          {
+            "code": "rosewood"
+          },
+          {
+            "code": "russet"
+          },
+          {
+            "code": "liver"
+          },
+          {
+            "code": "blackolive"
+          },
+          {
+            "code": "darklava"
+          },
+          {
+            "code": "dimlavender"
+          },
+          {
+            "code": "gunmetal"
+          },
+          {
+            "code": "opal"
+          },
+          {
+            "code": "pinegreen"
+          },
+          {
+            "code": "oldburgundy"
+          }
+        ],
+        "targetSkinParts": [
+          "hairbase",
+          "hairextra",
+          "mustache",
+          "beard"
+        ]
+      },
+      {
+        "code": "facialexpression",
+        "type": "shape",
+        "variants": [
+          {
+            "code": "neutral",
+            "shape": {
+              "base": "playermodellib:seraphfaces/neutral"
+            }
+          },
+          {
+            "code": "kind",
+            "shape": {
+              "base": "playermodellib:seraphfaces/kind"
+            }
+          },
+          {
+            "code": "smirk",
+            "shape": {
+              "base": "playermodellib:seraphfaces/smirk"
+            }
+          },
+          {
+            "code": "grin",
+            "shape": {
+              "base": "playermodellib:seraphfaces/grin"
+            }
+          },
+          {
+            "code": "serious",
+            "shape": {
+              "base": "playermodellib:seraphfaces/serious"
+            }
+          },
+          {
+            "code": "thoughtful",
+            "shape": {
+              "base": "playermodellib:seraphfaces/thoughtful"
+            }
+          },
+          {
+            "code": "determined",
+            "shape": {
+              "base": "playermodellib:seraphfaces/determined"
+            }
+          },
+          {
+            "code": "caring",
+            "shape": {
+              "base": "playermodellib:seraphfaces/caring"
+            }
+          },
+          {
+            "code": "mellow",
+            "shape": {
+              "base": "playermodellib:seraphfaces/mellow"
+            }
+          },
+          {
+            "code": "adequate",
+            "shape": {
+              "base": "playermodellib:seraphfaces/adequate"
+            }
+          },
+          {
+            "code": "indifferent",
+            "shape": {
+              "base": "playermodellib:seraphfaces/indifferent"
+            }
+          },
+          {
+            "code": "tired",
+            "shape": {
+              "base": "playermodellib:seraphfaces/tired"
+            }
+          },
+          {
+            "code": "weary",
+            "shape": {
+              "base": "playermodellib:seraphfaces/weary"
+            }
+          },
+          {
+            "code": "exhausted",
+            "shape": {
+              "base": "playermodellib:seraphfaces/exhausted"
+            }
+          },
+          {
+            "code": "sad",
+            "shape": {
+              "base": "playermodellib:seraphfaces/sad"
+            }
+          },
+          {
+            "code": "very-sad",
+            "shape": {
+              "base": "playermodellib:seraphfaces/very-sad"
+            }
+          },
+          {
+            "code": "upset",
+            "shape": {
+              "base": "playermodellib:seraphfaces/upset"
+            }
+          },
+          {
+            "code": "angry",
+            "shape": {
+              "base": "playermodellib:seraphfaces/angry"
+            }
+          },
+          {
+            "code": "fierce",
+            "shape": {
+              "base": "playermodellib:seraphfaces/fierce"
+            }
+          }
+        ]
+      },
+      {
+        "code": "nose",
+        "type": "shape",
+        "useDropDown": true,
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/nose/{code}"
+        },
+        "variants": [
+          {
+            "code": "straight"
+          },
+          {
+            "code": "snub"
+          },
+          {
+            "code": "pointy"
+          },
+          {
+            "code": "hawk"
+          },
+          {
+            "code": "eagle"
+          },
+          {
+            "code": "broken"
+          },
+          {
+            "code": "none"
+          }
+        ]
+      },
+      {
+        "code": "ears",
+        "type": "shape",
+        "useDropDown": true,
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/ears/{code}"
+        },
+        "variants": [
+          {
+            "code": "round"
+          },
+          {
+            "code": "cup"
+          },
+          {
+            "code": "none"
+          }
+        ]
+      }
+    ],
+    "CollisionBox": [
+      0.6,
+      1.85
+    ],
+    "EyeHeight": 1.686,
+    "SizeRange": [
+      0.9,
+      1.1
+    ],
+    "MaxCollisionBox": [
+      0.8,
+      1.99
+    ],
+    "MinCollisionBox": [
+      0.1,
+      0.1
+    ],
+    "MaxEyeHeight": 1.95,
+    "MinEyeHeight": 0.1,
+    "ModelSizeFactor": 0.8198,
+    "GuiModelScale": 1.0,
+    "StepHeight": 0.6
+  },
+  "female": {
+    "ShapePath": "realistichumans:entity/humanoid/realistichumans/female",
+    "BaseShapeCode": "playermodellib:seraph",
+    "Group": "realistichumans",
+    "Icon": "realistichumans:icons/female",
+    "GroupIcon": "realistichumans:icons/group",
+    "SkinnableParts": [
+      {
+        "code": "baseskin",
+        "type": "texture",
+        "textureTarget": "seraph",
+        "targetSkinParts": [
+          "base",
+          "nose",
+          "ears"
+        ],
+        "overlayTexture": false,
+        "variants": [
+          {
+            "code": "tone01",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone01",
+            "color": 247224208
+          },
+          {
+            "code": "tone02",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone02",
+            "color": 240208184
+          },
+          {
+            "code": "tone03",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone03",
+            "color": 231191162
+          },
+          {
+            "code": "tone04",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone04",
+            "color": 220175141
+          },
+          {
+            "code": "tone05",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone05",
+            "color": 206156120
+          },
+          {
+            "code": "tone06",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone06",
+            "color": 196152109
+          },
+          {
+            "code": "tone07",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone07",
+            "color": 178128092
+          },
+          {
+            "code": "tone08",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone08",
+            "color": 160109075
+          },
+          {
+            "code": "tone09",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone09",
+            "color": 138091061
+          },
+          {
+            "code": "tone10",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone10",
+            "color": 113073049
+          },
+          {
+            "code": "tone11",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone11",
+            "color": 89057039
+          },
+          {
+            "code": "tone12",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/skin-tone12",
+            "color": 67043031
+          }
+        ]
+      },
+      {
+        "code": "eyecolor",
+        "type": "texture",
+        "textureTarget": "playermodellib-iris",
+        "targetSkinParts": [
+          "facialexpression"
+        ],
+        "variants": [
+          {
+            "code": "smokyquartz",
+            "texture": "playermodellib:eyes/smokyquartz"
+          },
+          {
+            "code": "corundum",
+            "texture": "playermodellib:eyes/corundum"
+          },
+          {
+            "code": "black",
+            "texture": "playermodellib:eyes/black"
+          },
+          {
+            "code": "cadmium-orange",
+            "texture": "playermodellib:eyes/cadmium-orange"
+          },
+          {
+            "code": "goldenrod",
+            "texture": "playermodellib:eyes/goldenrod"
+          },
+          {
+            "code": "sand",
+            "texture": "playermodellib:eyes/sand"
+          },
+          {
+            "code": "aquamarine",
+            "texture": "playermodellib:eyes/aquamarine"
+          },
+          {
+            "code": "azure",
+            "texture": "playermodellib:eyes/azure"
+          },
+          {
+            "code": "sapphire",
+            "texture": "playermodellib:eyes/sapphire"
+          },
+          {
+            "code": "phthalo-blue",
+            "texture": "playermodellib:eyes/phthalo-blue"
+          },
+          {
+            "code": "forest-green",
+            "texture": "playermodellib:eyes/forest-green"
+          },
+          {
+            "code": "dark-green",
+            "texture": "playermodellib:eyes/dark-green"
+          },
+          {
+            "code": "malachite",
+            "texture": "playermodellib:eyes/malachite"
+          }
+        ]
+      },
+      {
+        "code": "underwear",
+        "type": "texture",
+        "textureTarget": "seraph",
+        "targetSkinParts": [
+          "base"
+        ],
+        "overlayTexture": true,
+        "overlayMode": "Normal",
+        "useDropDown": true,
+        "variants": [
+          {
+            "code": "bikini",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/underwear-bikini"
+          },
+          {
+            "code": "leotard",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/underwear-leotard"
+          },
+          {
+            "code": "shortsandtop",
+            "texture": "realistichumans:entity/humanoid/realistichumans/female/underwear-shortsandtop"
+          }
+        ]
+      },
+      {
+        "code": "voicetype",
+        "type": "voice",
+        "useDropDown": true,
+        "variants": [
+          {
+            "code": "altoflute",
+            "sound": "game:sounds/voice/altoflute"
+          },
+          {
+            "code": "harmonica",
+            "sound": "game:sounds/voice/harmonica"
+          },
+          {
+            "code": "oboe",
+            "sound": "game:sounds/voice/oboe"
+          },
+          {
+            "code": "clarinet",
+            "sound": "game:sounds/voice/clarinet"
+          },
+          {
+            "code": "accordion",
+            "sound": "game:sounds/voice/accordion"
+          },
+          {
+            "code": "trumpet",
+            "sound": "game:sounds/voice/trumpet"
+          },
+          {
+            "code": "sax",
+            "sound": "game:sounds/voice/sax"
+          },
+          {
+            "code": "tuba",
+            "sound": "game:sounds/voice/tuba"
+          }
+        ]
+      },
+      {
+        "code": "voicepitch",
+        "type": "voice",
+        "useDropDown": true,
+        "variants": [
+          {
+            "code": "verylow"
+          },
+          {
+            "code": "low"
+          },
+          {
+            "code": "medium"
+          },
+          {
+            "code": "high"
+          }
+        ],
+        "colBreak": true
+      },
+      {
+        "code": "hairbase",
+        "type": "shape",
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/hair-base/{code}"
+        },
+        "variants": [
+          {
+            "code": "afro"
+          },
+          {
+            "code": "bald"
+          },
+          {
+            "code": "balding"
+          },
+          {
+            "code": "bowlcut"
+          },
+          {
+            "code": "boxbraids"
+          },
+          {
+            "code": "combed"
+          },
+          {
+            "code": "dreadlocks"
+          },
+          {
+            "code": "dreadlocksdense"
+          },
+          {
+            "code": "indigenousbalding"
+          },
+          {
+            "code": "iroquois"
+          },
+          {
+            "code": "kniaz"
+          },
+          {
+            "code": "layered"
+          },
+          {
+            "code": "longflowing"
+          },
+          {
+            "code": "longcurls"
+          },
+          {
+            "code": "longwithstrands"
+          },
+          {
+            "code": "mediumcurls"
+          },
+          {
+            "code": "mediumlength-bangs"
+          },
+          {
+            "code": "messy"
+          },
+          {
+            "code": "messy2"
+          },
+          {
+            "code": "classic"
+          },
+          {
+            "code": "rows"
+          },
+          {
+            "code": "rowsdense"
+          },
+          {
+            "code": "short"
+          },
+          {
+            "code": "shortcurls"
+          },
+          {
+            "code": "shortcurls2"
+          },
+          {
+            "code": "short-parted"
+          },
+          {
+            "code": "shortspiky"
+          },
+          {
+            "code": "short-trimmed"
+          },
+          {
+            "code": "tonsure"
+          }
+        ]
+      },
+      {
+        "code": "hairextra",
+        "type": "shape",
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/hair-extra/{code}"
+        },
+        "variants": [
+          {
+            "code": "none"
+          },
+          {
+            "code": "backbun"
+          },
+          {
+            "code": "backbuncurls"
+          },
+          {
+            "code": "backbunpuffy"
+          },
+          {
+            "code": "bunboxbraid"
+          },
+          {
+            "code": "braidedup"
+          },
+          {
+            "code": "classicponytail"
+          },
+          {
+            "code": "cobrasidebraids"
+          },
+          {
+            "code": "elaboratestickbun"
+          },
+          {
+            "code": "headsidebraid"
+          },
+          {
+            "code": "largestickbun"
+          },
+          {
+            "code": "knots"
+          },
+          {
+            "code": "neatbraid"
+          },
+          {
+            "code": "ponytail"
+          },
+          {
+            "code": "ponytailcurly"
+          },
+          {
+            "code": "ponytailcrest"
+          },
+          {
+            "code": "rolledbraidwithbun"
+          },
+          {
+            "code": "shortmessybraid"
+          },
+          {
+            "code": "segmentedtopknot"
+          },
+          {
+            "code": "sidebraids"
+          },
+          {
+            "code": "sidebuns"
+          },
+          {
+            "code": "sidebunscurly"
+          },
+          {
+            "code": "sidepuffs"
+          },
+          {
+            "code": "siderolls"
+          },
+          {
+            "code": "skepbun"
+          },
+          {
+            "code": "snood"
+          },
+          {
+            "code": "toproll"
+          },
+          {
+            "code": "backroll"
+          },
+          {
+            "code": "backrollbun"
+          },
+          {
+            "code": "thickroll"
+          },
+          {
+            "code": "fishtailbraid"
+          },
+          {
+            "code": "steppesidetails"
+          },
+          {
+            "code": "steppebraidloop"
+          },
+          {
+            "code": "steppebraids"
+          },
+          {
+            "code": "thicklongfrenchbraid"
+          },
+          {
+            "code": "tiedback"
+          },
+          {
+            "code": "tieddreads"
+          },
+          {
+            "code": "tiedtopknot"
+          },
+          {
+            "code": "topbun"
+          },
+          {
+            "code": "topbuncurly"
+          },
+          {
+            "code": "topbunvoluminous"
+          },
+          {
+            "code": "topknot"
+          },
+          {
+            "code": "unkempt"
+          },
+          {
+            "code": "vikingtopbraid"
+          }
+        ]
+      },
+      {
+        "code": "mustache",
+        "type": "shape",
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/hair-face/{code}"
+        },
+        "variants": [
+          {
+            "code": "none"
+          },
+          {
+            "code": "mst-line01-pencil"
+          },
+          {
+            "code": "mst-line05-seargent"
+          },
+          {
+            "code": "mst-line10-sheriff"
+          },
+          {
+            "code": "mst-line15-eccentric"
+          },
+          {
+            "code": "mst-line20-seagull"
+          },
+          {
+            "code": "mst-u01-horseshoe"
+          },
+          {
+            "code": "mst-u05-stirrups"
+          },
+          {
+            "code": "mst-walrus05-neat"
+          },
+          {
+            "code": "mst-walrus30-fat"
+          },
+          {
+            "code": "mst-whiskbroom"
+          }
+        ]
+      },
+      {
+        "code": "beard",
+        "type": "shape",
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/hair-face/{code}"
+        },
+        "variants": [
+          {
+            "code": "none"
+          },
+          {
+            "code": "brd-stubble"
+          },
+          {
+            "code": "brd-box05-anchor"
+          },
+          {
+            "code": "brd-box01-chincurtain"
+          },
+          {
+            "code": "brd-box07-ducktail"
+          },
+          {
+            "code": "brd-box10-short"
+          },
+          {
+            "code": "brd-box20-full"
+          },
+          {
+            "code": "brd-braid05-single"
+          },
+          {
+            "code": "brd-braid10-double"
+          },
+          {
+            "code": "brd-braid15-triple"
+          },
+          {
+            "code": "brd-chin01-mouche"
+          },
+          {
+            "code": "brd-chin05-chinpatch"
+          },
+          {
+            "code": "brd-chin10-chinpuff"
+          },
+          {
+            "code": "brd-chin15-goatee"
+          },
+          {
+            "code": "brd-chin20-goateehorns"
+          },
+          {
+            "code": "brd-full01-trimmedfull"
+          },
+          {
+            "code": "brd-full05-cleanfull"
+          },
+          {
+            "code": "brd-full10-shaggy"
+          },
+          {
+            "code": "brd-mut05-friendly"
+          },
+          {
+            "code": "brd-mut10-muttonchops"
+          },
+          {
+            "code": "brd-mut15-wildchops"
+          },
+          {
+            "code": "brd-side05-sideburns"
+          },
+          {
+            "code": "brd-side15-sidewhiskers"
+          },
+          {
+            "code": "brd-wisp10-wiseman"
+          }
+        ]
+      },
+      {
+        "code": "haircolor",
+        "type": "texture",
+        "textureTarget": "hair",
+        "textureTemplate": "game:entity/humanoid/seraphskinparts/hair/{code}",
+        "variants": [
+          {
+            "code": "lightgray"
+          },
+          {
+            "code": "silverchalice"
+          },
+          {
+            "code": "slategray"
+          },
+          {
+            "code": "eerieblack"
+          },
+          {
+            "code": "mossgreen"
+          },
+          {
+            "code": "seagreen"
+          },
+          {
+            "code": "wintergreendream"
+          },
+          {
+            "code": "steelblue"
+          },
+          {
+            "code": "queenblue"
+          },
+          {
+            "code": "indigodye"
+          },
+          {
+            "code": "heliotropegray"
+          },
+          {
+            "code": "palatinatepurple"
+          },
+          {
+            "code": "darkpurple"
+          },
+          {
+            "code": "wheat"
+          },
+          {
+            "code": "ecru"
+          },
+          {
+            "code": "sanddune"
+          },
+          {
+            "code": "harvestgold"
+          },
+          {
+            "code": "cordovan"
+          },
+          {
+            "code": "rosewood"
+          },
+          {
+            "code": "russet"
+          },
+          {
+            "code": "liver"
+          },
+          {
+            "code": "blackolive"
+          },
+          {
+            "code": "darklava"
+          },
+          {
+            "code": "dimlavender"
+          },
+          {
+            "code": "gunmetal"
+          },
+          {
+            "code": "opal"
+          },
+          {
+            "code": "pinegreen"
+          },
+          {
+            "code": "oldburgundy"
+          }
+        ],
+        "targetSkinParts": [
+          "hairbase",
+          "hairextra",
+          "mustache",
+          "beard"
+        ]
+      },
+      {
+        "code": "facialexpression",
+        "type": "shape",
+        "variants": [
+          {
+            "code": "neutral",
+            "shape": {
+              "base": "playermodellib:seraphfaces/neutral"
+            }
+          },
+          {
+            "code": "kind",
+            "shape": {
+              "base": "playermodellib:seraphfaces/kind"
+            }
+          },
+          {
+            "code": "smirk",
+            "shape": {
+              "base": "playermodellib:seraphfaces/smirk"
+            }
+          },
+          {
+            "code": "grin",
+            "shape": {
+              "base": "playermodellib:seraphfaces/grin"
+            }
+          },
+          {
+            "code": "serious",
+            "shape": {
+              "base": "playermodellib:seraphfaces/serious"
+            }
+          },
+          {
+            "code": "thoughtful",
+            "shape": {
+              "base": "playermodellib:seraphfaces/thoughtful"
+            }
+          },
+          {
+            "code": "determined",
+            "shape": {
+              "base": "playermodellib:seraphfaces/determined"
+            }
+          },
+          {
+            "code": "caring",
+            "shape": {
+              "base": "playermodellib:seraphfaces/caring"
+            }
+          },
+          {
+            "code": "mellow",
+            "shape": {
+              "base": "playermodellib:seraphfaces/mellow"
+            }
+          },
+          {
+            "code": "adequate",
+            "shape": {
+              "base": "playermodellib:seraphfaces/adequate"
+            }
+          },
+          {
+            "code": "indifferent",
+            "shape": {
+              "base": "playermodellib:seraphfaces/indifferent"
+            }
+          },
+          {
+            "code": "tired",
+            "shape": {
+              "base": "playermodellib:seraphfaces/tired"
+            }
+          },
+          {
+            "code": "weary",
+            "shape": {
+              "base": "playermodellib:seraphfaces/weary"
+            }
+          },
+          {
+            "code": "exhausted",
+            "shape": {
+              "base": "playermodellib:seraphfaces/exhausted"
+            }
+          },
+          {
+            "code": "sad",
+            "shape": {
+              "base": "playermodellib:seraphfaces/sad"
+            }
+          },
+          {
+            "code": "very-sad",
+            "shape": {
+              "base": "playermodellib:seraphfaces/very-sad"
+            }
+          },
+          {
+            "code": "upset",
+            "shape": {
+              "base": "playermodellib:seraphfaces/upset"
+            }
+          },
+          {
+            "code": "angry",
+            "shape": {
+              "base": "playermodellib:seraphfaces/angry"
+            }
+          },
+          {
+            "code": "fierce",
+            "shape": {
+              "base": "playermodellib:seraphfaces/fierce"
+            }
+          }
+        ]
+      },
+      {
+        "code": "nose",
+        "type": "shape",
+        "useDropDown": true,
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/nose/{code}"
+        },
+        "variants": [
+          {
+            "code": "straight"
+          },
+          {
+            "code": "snub"
+          },
+          {
+            "code": "pointy"
+          },
+          {
+            "code": "hawk"
+          },
+          {
+            "code": "eagle"
+          },
+          {
+            "code": "broken"
+          },
+          {
+            "code": "none"
+          }
+        ]
+      },
+      {
+        "code": "ears",
+        "type": "shape",
+        "useDropDown": true,
+        "shapeTemplate": {
+          "base": "game:entity/humanoid/seraphskinparts/ears/{code}"
+        },
+        "variants": [
+          {
+            "code": "round"
+          },
+          {
+            "code": "cup"
+          },
+          {
+            "code": "none"
+          }
+        ]
+      }
+    ],
+    "CollisionBox": [
+      0.6,
+      1.75
+    ],
+    "EyeHeight": 1.572,
+    "SizeRange": [
+      0.9,
+      1.1
+    ],
+    "MaxCollisionBox": [
+      0.8,
+      1.99
+    ],
+    "MinCollisionBox": [
+      0.1,
+      0.1
+    ],
+    "MaxEyeHeight": 1.95,
+    "MinEyeHeight": 0.1,
+    "ModelSizeFactor": 0.7858,
+    "GuiModelScale": 1.0,
+    "StepHeight": 0.6
+  }
+}

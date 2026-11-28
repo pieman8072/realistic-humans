@@ -1,0 +1,176 @@
+name: Build & test
+
+on:
+  push:
+    branches: [main, "work/**", "ci/**"]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a GitHub release for the modinfo.json version after the tests pass"
+        type: boolean
+        default: false
+      game_version:
+        description: "Game version to build and test against (empty = newest stable)"
+        type: string
+        default: ""
+      extraMods:
+        description: "More Mod DB mod ids to load alongside in the server test (comma separated)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  MODID: realistichumans
+  # Player Model Lib and its own dependencies, loaded in every server test
+  REQUIRED_MODS: playermodellib,jsonpatcheslib,overhaullib
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Resolve game version
+        env:
+          INPUT_VERSION: ${{ inputs.game_version }}
+          VAR_VERSION: ${{ vars.VS_VERSION }}
+        run: |
+          curl -fsSL https://api.vintagestory.at/stable.json -o stable.json
+          V="${INPUT_VERSION:-$VAR_VERSION}"
+          [ -z "$V" ] && V=$(jq -r 'keys_unsorted[0]' stable.json)
+          URL=$(jq -r --arg v "$V" '.[$v].linuxserver.urls.cdn // empty' stable.json)
+          [ -z "$URL" ] && URL="https://cdn.vintagestory.at/gamefiles/stable/vs_server_linux-x64_${V}.tar.gz"
+          CURL=$(jq -r --arg v "$V" '.[$v] | to_entries[] | select(.key|test("linux";"i")) | select(.key|test("server";"i")|not) | .value.urls.cdn' stable.json | grep -i 'tar.gz' | head -1)
+          [ -z "$CURL" ] && CURL="https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${V}.tar.gz"
+          echo "VS_VERSION=$V" >> "$GITHUB_ENV"
+          echo "VS_URL=$URL" >> "$GITHUB_ENV"
+          echo "VS_CLIENT_URL=$CURL" >> "$GITHUB_ENV"
+          echo "Building against Vintage Story $V ($URL)"
+
+      - name: Cache Vintage Story server
+        id: cache-vs
+        uses: actions/cache@v4
+        with:
+          path: vs
+          key: vs-server-linux-${{ env.VS_VERSION }}
+
+      - name: Download Vintage Story server
+        if: steps.cache-vs.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p vs
+          curl -fSL --retry 3 "$VS_URL" -o vs.tar.gz
+          tar -xzf vs.tar.gz -C vs
+          rm vs.tar.gz
+
+      # The server has no textures or sounds; the validator checks the game: texture and sound paths against these.
+      - name: Cache client textures and sounds
+        id: cache-vsc
+        uses: actions/cache@v4
+        with:
+          path: vsclient
+          key: vs-client-assets-${{ env.VS_VERSION }}-v1
+
+      - name: Download client textures and sounds
+        if: steps.cache-vsc.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p vsclient
+          curl -fSL --retry 3 "$VS_CLIENT_URL" -o vsc.tar.gz
+          tar -xzf vsc.tar.gz -C vsclient --wildcards \
+            '*assets/game/textures/entity/humanoid/*' '*assets/game/sounds/voice/*' '*assets/game/lang/en.json'
+          rm vsc.tar.gz
+          du -sh vsclient
+
+      - name: Locate game files
+        run: |
+          DLL=$(find "$GITHUB_WORKSPACE/vs" -name VintagestoryServer.dll | head -n1)
+          [ -z "$DLL" ] && { echo "::error::VintagestoryServer.dll not found in the server archive"; exit 1; }
+          echo "VINTAGE_STORY=$(dirname "$DLL")" >> "$GITHUB_ENV"
+          CA=$(find "$GITHUB_WORKSPACE/vsclient" -type d -path '*assets/game' | head -n1)
+          echo "VS_CLIENT_ASSETS=$(dirname "$CA")" >> "$GITHUB_ENV"
+
+      - name: Check versions (modinfo.json, csproj, CHANGELOG)
+        run: python3 tools/check_versions.py .
+
+      - name: Validate assets
+        run: |
+          pip install --quiet pillow numpy
+          python3 tools/validate_assets.py . "$VINTAGE_STORY" "$VS_CLIENT_ASSETS"
+
+      - name: Build and package
+        run: |
+          dotnet build RealisticHumans.csproj -c Release -warnaserror
+          VER=$(jq -r .version modinfo.json)
+          echo "MOD_ZIP=bin/Release/${MODID}_${VER}.zip" >> "$GITHUB_ENV"
+
+      - name: Check zip contents
+        run: |
+          unzip -l "$MOD_ZIP"
+          unzip -p "$MOD_ZIP" modinfo.json | jq -e --arg m "$MODID" '.modid == $m' > /dev/null \
+            || { echo "::error::modinfo.json missing from the zip root or wrong modid"; exit 1; }
+          for f in modicon.png CHANGELOG.md RealisticHumans.dll "assets/$MODID/config/customplayermodels/$MODID.json" \
+                   "assets/$MODID/shapes/entity/humanoid/$MODID/male.json" "assets/$MODID/shapes/entity/humanoid/$MODID/female.json"; do
+            unzip -l "$MOD_ZIP" | grep -q " $f" || { echo "::error::$f missing from the zip"; exit 1; }
+          done
+          if unzip -Z1 "$MOD_ZIP" | grep -q '\\'; then echo "::error::backslashes in zip entry names (no assets would load on Linux)"; exit 1; fi
+          if [ -f moddb.json ]; then unzip -l "$MOD_ZIP" | grep -q " moddb.json" || { echo "::error::moddb.json missing from the zip"; exit 1; }; fi
+
+      - name: Upload mod zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.MODID }}-build
+          path: ${{ env.MOD_ZIP }}
+
+      - name: Render previews
+        if: always()
+        run: |
+          mkdir -p ci-results/previews
+          for s in male female; do
+            python3 tools/preview_sheet.py . "$s" "ci-results/previews/$s.png" || echo "::warning::preview for $s failed"
+          done
+
+      - name: Server test (boot server with Player Model Lib and Vintage Doctor, run self-test)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EXTRA="$REQUIRED_MODS"
+          [ -n "${{ inputs.extraMods }}" ] && EXTRA="$EXTRA,${{ inputs.extraMods }}"
+          bash tools/server_test.sh "$VINTAGE_STORY" "$MOD_ZIP" "$MODID" ci-results "$EXTRA" "$VS_VERSION"
+
+      - name: Push results to ci-results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ci-results
+          REF="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          BR="ci-results-$(echo "$REF" | tr '/' '-')"
+          {
+            echo "# CI results"
+            echo "- commit: $GITHUB_SHA"
+            echo "- run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "- game: ${VS_VERSION:-?}"
+            echo "- status: ${{ job.status }}"
+          } > ci-results/README.md
+          cd ci-results
+          git init -q
+          git checkout -q -b "$BR"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "CI results for $GITHUB_SHA (run $GITHUB_RUN_ID)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BR"
+          echo "Results pushed to branch $BR"
+
+      - name: Publish GitHub release
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/release.sh "$MOD_ZIP"

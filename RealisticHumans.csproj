@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RealisticHumans</AssemblyName>
+    <RootNamespace>RealisticHumans</RootNamespace>
+    <ModId>realistichumans</ModId>
+    <!-- Keep in step with modinfo.json "version" and the top CHANGELOG.md section (CI checks all three). -->
+    <Version>1.0.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <!-- VINTAGE_STORY = folder containing VintagestoryAPI.dll (env var or -p:VINTAGE_STORY=...). -->
+  <Target Name="CheckVintageStoryPath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(VINTAGE_STORY)' == '' Or !Exists('$(VINTAGE_STORY)/VintagestoryAPI.dll')"
+           Text="Set VINTAGE_STORY to your Vintage Story install folder (the one containing VintagestoryAPI.dll)." />
+  </Target>
+
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VINTAGE_STORY)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(VINTAGE_STORY)/Lib/Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Release builds also produce the finished mod zip: bin/Release/<modid>_<version>.zip -->
+  <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <PkgDir>$(MSBuildProjectDirectory)/obj/package/</PkgDir>
+      <ZipPath>$(MSBuildProjectDirectory)/bin/Release/$(ModId)_$(Version).zip</ZipPath>
+    </PropertyGroup>
+    <ItemGroup>
+      <PkgRoot Include="modinfo.json;modicon.png;CHANGELOG.md" />
+      <PkgRoot Include="moddb.json" Condition="Exists('moddb.json')" />
+      <PkgRoot Include="$(TargetPath)" />
+      <PkgRoot Include="$(TargetDir)$(TargetName).pdb" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+      <PkgAssets Include="assets/**/*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(PkgDir)" />
+    <Copy SourceFiles="@(PkgRoot)" DestinationFolder="$(PkgDir)" />
+    <Copy SourceFiles="@(PkgAssets)" DestinationFiles="@(PkgAssets->'$(PkgDir)assets/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Delete Files="$(ZipPath)" />
+    <ZipDirectory SourceDirectory="$(PkgDir)" DestinationFile="$(ZipPath)" Overwrite="true" />
+    <Message Importance="high" Text="Packaged mod: $(ZipPath)" />
+  </Target>
+
+</Project>

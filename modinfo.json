@@ -1,0 +1,14 @@
+{
+  "type": "code",
+  "modid": "realistichumans",
+  "name": "Realistic Humans",
+  "description": "Realistically proportioned male and female player models with detailed skin, for Player Model Lib.",
+  "version": "1.0.0",
+  "authors": ["pieman8072"],
+  "side": "Universal",
+  "website": "https://github.com/pieman8072/realistic-humans",
+  "dependencies": {
+    "game": "1.22.0",
+    "playermodellib": "1.25.0"
+  }
+}
