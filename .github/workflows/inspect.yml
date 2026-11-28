@@ -30,7 +30,6 @@ jobs:
           rm -rf out/textures/serapharmor out/textures/seraphclothes 2>/dev/null || true
           cp $A/entities/humanoid/player.json out/entities/
           ls -R $A/shapes/entity/humanoid | head -300 > out/humanoid-shapes-tree.txt
-          ls -R $A/textures/entity/humanoid | head -300 > out/humanoid-textures-tree.txt
           rm -rf out/shapes/seraph/armor out/shapes/seraph/clothing 2>/dev/null || true
           echo "$V" > out/version.txt
           du -sh out
