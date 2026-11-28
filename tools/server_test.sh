@@ -26,14 +26,11 @@ cat "$RESULTS/doctor-version.txt"
 MOD_NAME=$(unzip -p "$ZIP" modinfo.json | jq -r .name)
 MOD_VER=$(unzip -p "$ZIP" modinfo.json | jq -r .version)
 
-# Optional: other Mod DB mods to load alongside.
+# Other Mod DB mods to load alongside (Player Model Lib and its libraries, plus any extras), with their dependencies.
 if [ -n "$EXTRA" ]; then
-  echo "Fetching extra mods: $EXTRA"
-  curl -fsSL "https://mods.vintagestory.at/api/v2/mods/install-information?ids=${EXTRA}&gv=${GV}" -o "$RESULTS/extra-mods.json" \
-    && jq -r '.. | strings | select(test("^https?://.*\\.zip($|\\?)"))' "$RESULTS/extra-mods.json" | sort -u | while read -r url; do
-         echo "  $url"; curl -fsSL "$url" -o "$DATA/Mods/$(basename "${url%%\?*}")" || echo "::warning::could not download $url"
-       done \
-    || echo "::warning::could not resolve extra mods '$EXTRA'"
+  echo "Fetching mods: $EXTRA"
+  python3 "$(dirname "$0")/fetch_mods.py" "$DATA/Mods" "$GV" "$EXTRA" "$RESULTS/extra-mods.json" \
+    || echo "::warning::could not fetch mods '$EXTRA'"
 fi
 ls -1 "$DATA/Mods" > "$RESULTS/mods-loaded.txt"
 
