@@ -197,11 +197,20 @@ namespace RealisticHumans
                     $"{sizes.Count} measured, missing {string.Join(", ", missing)}");
             }
 
-            object animShape = t.GetProperty("Shape")?.GetValue(data);
-            if (animShape is Shape s)
+            // PML copies every animation of its default (seraph) model that ours lacks. On a dedicated server the
+            // default model may carry none (they are only needed for rendering), so compare with it.
+            if (t.GetProperty("Shape")?.GetValue(data) is Shape s)
             {
                 int anims = s.Animations?.Length ?? 0;
-                Check($"{model}: has the seraph animations (added by Player Model Lib)", anims > 50, $"{anims} animations");
+                int seraphAnims = -1;
+                foreach (DictionaryEntry entry in pmlModels)
+                {
+                    if (!entry.Key.ToString().EndsWith("seraph")) continue;
+                    if (entry.Value?.GetType().GetProperty("Shape")?.GetValue(entry.Value) is Shape ds)
+                        seraphAnims = ds.AnimationsByCrc32?.Count ?? ds.Animations?.Length ?? 0;
+                }
+                Check($"{model}: has every seraph animation Player Model Lib has here ({anims} of {seraphAnims})",
+                    seraphAnims >= 0 && anims >= seraphAnims, $"{anims} animations, seraph model has {seraphAnims}");
             }
         }
 
