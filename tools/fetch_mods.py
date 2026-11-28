@@ -52,10 +52,20 @@ while queue:
         done.add(mid)
         entry = data.get(mid) or {}
         if "fileUrl" not in entry:
-            try:
-                entry = info([mid], None).get(mid) or {}
-            except Exception:
-                entry = {}
+            # no release tagged for this exact version: try older patch versions of the same minor, then none
+            tries = []
+            parts = gv.split(".") if gv else []
+            if len(parts) >= 3 and parts[2].isdigit():
+                tries = [f"{parts[0]}.{parts[1]}.{p}" for p in range(int(parts[2]) - 1, -1, -1)]
+            for v in tries + [None]:
+                try:
+                    e2 = info([mid], v).get(mid) or {}
+                except Exception:
+                    e2 = {}
+                if "fileUrl" in e2:
+                    print(f"  {mid}: no release for {gv}, using the one for {v or 'any version'}")
+                    entry = e2
+                    break
         log[mid] = entry
         if "fileUrl" not in entry:
             print(f"::warning::{mid}: no download on the Mod DB ({entry})")
