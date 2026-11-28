@@ -18,11 +18,16 @@ jobs:
       - name: Collect
         run: |
           A=$(dirname $(find vs -path '*assets/game/entities' -type d | head -1))
+          find vs -type d -name assets | head > out-dirs.txt || true
           mkdir -p out/shapes out/textures out/entities
           cp -r $A/shapes/entity/humanoid/seraph* out/shapes/ || true
           cp -r $A/shapes/entity/humanoid/seraphskinparts out/shapes/ || true
-          cp -r $A/textures/entity/humanoid/seraph* out/textures/ || true
-          cp -r $A/textures/entity/humanoid/seraphskinparts out/textures/ || true
+          for T in $(find vs -type d -path '*textures/entity/humanoid' ); do
+            echo "== $T" >> out/humanoid-textures-tree.txt; ls -R "$T" | head -400 >> out/humanoid-textures-tree.txt
+            cp -rn "$T"/seraph* out/textures/ 2>/dev/null || true
+          done
+          find vs -name 'seraph-naked*' >> out/humanoid-textures-tree.txt
+          rm -rf out/textures/serapharmor out/textures/seraphclothes 2>/dev/null || true
           cp $A/entities/humanoid/player.json out/entities/
           ls -R $A/shapes/entity/humanoid | head -300 > out/humanoid-shapes-tree.txt
           ls -R $A/textures/entity/humanoid | head -300 > out/humanoid-textures-tree.txt
