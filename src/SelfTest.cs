@@ -249,7 +249,7 @@ namespace RealisticHumans
                 if (els == null) return;
                 foreach (ShapeElement e in els)
                 {
-                    bool skin = e.Faces != null && e.Faces.Values.Any(f => f != null && f.Enabled && f.Texture?.TrimStart('#') == "seraph")
+                    bool skin = SkinFaces(e).Any(f => f != null && f.Enabled && f.Texture?.TrimStart('#') == "seraph")
                         && e.Name != null && !e.Name.StartsWith("saw") && !e.Name.StartsWith("Shovel") && e.Name != "Knife";
                     if (skin) lowest = Math.Min(lowest, baseY + Math.Min(e.From[1], e.To[1]));
                     Walk(e.Children, baseY + e.From[1]);
@@ -257,6 +257,15 @@ namespace RealisticHumans
             }
             Walk(shape.Elements, 0);
             return lowest;
+        }
+
+        /// <summary>Faces of an element: FacesResolved once the shape is resolved, the JSON dictionary before that.</summary>
+        private static IEnumerable<ShapeElementFace> SkinFaces(ShapeElement e)
+        {
+            if (e.FacesResolved != null && e.FacesResolved.Any(f => f != null)) return e.FacesResolved;
+#pragma warning disable CS0618 // Faces is what a freshly deserialized shape has
+            return e.Faces?.Values ?? Enumerable.Empty<ShapeElementFace>();
+#pragma warning restore CS0618
         }
 
         private void Guard(string what, Action action)
