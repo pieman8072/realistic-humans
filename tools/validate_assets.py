@@ -275,7 +275,10 @@ def compare_trees(a, b):
             from PIL import Image
             import numpy as np
             ia, ib = np.array(Image.open(pa).convert("RGBA")), np.array(Image.open(pb).convert("RGBA"))
-            if ia.shape != ib.shape or np.abs(ia.astype(int) - ib.astype(int)).max() > 1:
+            d = np.abs(ia.astype(int) - ib.astype(int)) if ia.shape == ib.shape else None
+            # icons are downscaled with Lanczos, which differs slightly between Pillow versions
+            tol = 32 if "/icons/" in f.replace(os.sep, "/") else 1
+            if d is None or d.max() > tol or d.mean() > 1.0:
                 diff.append("differs: " + f)
         elif open(pa, "rb").read() != open(pb, "rb").read():
             diff.append("differs: " + f)
