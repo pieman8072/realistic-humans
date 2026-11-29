@@ -1,0 +1,323 @@
+29.11.2026 11:06:00 [Notification] Server logger started.
+29.11.2026 11:06:00 [Notification] Game Version: v1.22.7 (Stable)
+29.11.2026 11:06:00 [Notification] C# Framework: .net 10.0.15
+29.11.2026 11:06:00 [Notification] Zstd Version: 1.5.7
+29.11.2026 11:06:00 [Notification] Operating System: Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1020]
+29.11.2026 11:06:00 [Notification] CPU Cores: 4
+29.11.2026 11:06:00 [Notification] CPU: AMD EPYC 7763 64-Core Processor
+29.11.2026 11:06:00 [Notification] Available RAM: 15983 MB
+29.11.2026 11:06:00 [Event] It begins...
+29.11.2026 11:06:00 [Event] Launching server...
+29.11.2026 11:06:01 [Event] It senses...
+29.11.2026 11:06:01 [Event] Server v1.22.7, network v1.22.6, api v1.22.0
+29.11.2026 11:06:01 [Notification] Entering runphase Initialization
+29.11.2026 11:06:01 [Event] Loading configuration...
+29.11.2026 11:06:01 [Notification] Entering runphase Configuration
+29.11.2026 11:06:01 [Notification] serverconfig.json not found, creating new one
+29.11.2026 11:06:01 [Notification] Loading savegame
+29.11.2026 11:06:01 [Notification] Create new save game data. Playstyle: surviveandbuild
+29.11.2026 11:06:01 [Notification] Savegame /tmp/tmp.ulXfAaWU4g/data/Saves/default.vcdbs loaded
+29.11.2026 11:06:01 [Notification] World size = 1024000 256 1024000
+29.11.2026 11:06:01 [Notification] Start discovering assets
+29.11.2026 11:06:01 [Notification] Found 2 base assets in category blocktypes
+29.11.2026 11:06:01 [Notification] Found 0 base assets in category itemtypes
+29.11.2026 11:06:01 [Notification] Found 35 base assets in category lang
+29.11.2026 11:06:01 [Notification] Found 0 base assets in category patches
+29.11.2026 11:06:01 [Notification] Found 24 base assets in category config
+29.11.2026 11:06:01 [Notification] Found 0 base assets in category worldproperties
+29.11.2026 11:06:01 [Notification] Found 1 base assets in category sounds
+29.11.2026 11:06:01 [Notification] Found 230 base assets in category shapes
+29.11.2026 11:06:01 [Notification] Found 21 base assets in category textures
+29.11.2026 11:06:01 [Notification] Found 0 base assets in category recipes
+29.11.2026 11:06:01 [Notification] Found 0 base assets in category worldgen
+29.11.2026 11:06:01 [Notification] Found 3 base assets in category entities
+29.11.2026 11:06:01 [Notification] Found 316 base assets in total
+29.11.2026 11:06:01 [Event] Building assets...
+29.11.2026 11:06:01 [Notification] Entering runphase LoadAssets
+29.11.2026 11:06:01 [Notification] Will search the following paths for mods:
+29.11.2026 11:06:01 [Notification]     ~/work/realistic-humans/realistic-humans/vs/Mods
+29.11.2026 11:06:01 [Notification]     /tmp/tmp.ulXfAaWU4g/data/Mods
+29.11.2026 11:06:02 [Notification] Found 8 mods (0 disabled)
+29.11.2026 11:06:02 [Notification] Mods, sorted by dependency: jsonpatcheslib, overhaullib, game, playermodellib, vintagedoctor, creative, survival, realistichumans
+29.11.2026 11:06:03 [Notification] Instantiated 156 mod systems from 8 enabled mods
+29.11.2026 11:06:03 [Notification] Loaded mods (8):
+ModID            Version  Name                  FileName                   Dependencies                              Authors           ModDB (if alias set by author)              
+vintagedoctor    1.9.0    Vintage Doctor        vintagedoctor_1.9.0.zip    game@1.22.0                               demonic69         https://mods.vintagestory.at/vintagedoctor  
+jsonpatcheslib   1.5.9    JSON Patches lib      jsonpatcheslib_1.5.9.zip   -                                         Maltiez           https://mods.vintagestory.at/jsonpatcheslib 
+overhaullib      2.0.10   Overhaul lib          overhaullib_2.0.10.zip     -                                         Maltiez           https://mods.vintagestory.at/overhaullib    
+playermodellib   1.25.0   Player Model Library  playermodellib_1.25.0.zip  jsonpatcheslib@1.5.2, overhaullib@2.0.10  Maltiez, Caliber  https://mods.vintagestory.at/playermodellib 
+realistichumans  1.0.0    Realistic Humans      realistichumans_1.0.0.zip  game@1.22.0, playermodellib@1.25.0        pieman8072        https://mods.vintagestory.at/realistichumans
+game             1.22.7   Essentials            VSEssentials.dll           -                                         Tyron             https://mods.vintagestory.at/game           
+creative         1.22.7   Creative Mode         VSCreativeMod.dll          game                                      Tyron             https://mods.vintagestory.at/creative       
+survival         1.22.7   Survival Mode         VSSurvivalMod.dll          game                                      Tyron             https://mods.vintagestory.at/survival       
+
+29.11.2026 11:06:03 [Notification] External Origins in load order: modorigin@~/work/realistic-humans/realistic-humans/vs/assets/creative/, modorigin@~/work/realistic-humans/realistic-humans/vs/assets/survival/, mod@jsonpatcheslib_1.5.9.zip, mod@overhaullib_2.0.10.zip, mod@playermodellib_1.25.0.zip, mod@vintagedoctor_1.9.0.zip, mod@realistichumans_1.0.0.zip
+29.11.2026 11:06:03 [Notification] Found 541 external assets in category blocktypes
+29.11.2026 11:06:03 [Notification] Found 315 external assets in category itemtypes
+29.11.2026 11:06:03 [Notification] Found 3 external assets in category lang
+29.11.2026 11:06:03 [Notification] Found 18 external assets in category patches
+29.11.2026 11:06:03 [Notification] Found 134 external assets in category config
+29.11.2026 11:06:03 [Notification] Found 25 external assets in category worldproperties
+29.11.2026 11:06:03 [Notification] Found 1 external assets in category sounds
+29.11.2026 11:06:03 [Notification] Found 6338 external assets in category shapes
+29.11.2026 11:06:03 [Notification] Found 148 external assets in category textures
+29.11.2026 11:06:03 [Notification] Found 419 external assets in category recipes
+29.11.2026 11:06:03 [Notification] Found 1455 external assets in category worldgen
+29.11.2026 11:06:03 [Notification] Found 74 external assets in category entities
+29.11.2026 11:06:03 [Notification] Found 0 external assets in category compatibility
+29.11.2026 11:06:03 [Notification] Found 5 external assets in category jsonpatches
+29.11.2026 11:06:03 [Notification] Reloaded lang file with mod assets
+29.11.2026 11:06:04 [Notification] Compatibility lib: 0 assets added, 0 assets replaced.
+29.11.2026 11:06:04 [Notification] JsonPatch Loader: 14 patches total, successfully applied 14 patches, unmet conditions on 41 patches, no errors
+29.11.2026 11:06:05 [Event] It remembers...
+29.11.2026 11:06:07 [Notification] Loaded 4468 unique items
+29.11.2026 11:06:07 [Event] All that came before...
+29.11.2026 11:06:12 [Notification] Loaded 14089 unique blocks
+29.11.2026 11:06:13 [Notification] Loaded 820 unique entitiess
+29.11.2026 11:06:13 [Notification] BlockLoader: Entities, Blocks and Items loaded
+29.11.2026 11:06:13 [Event] Remapping blocks and items...
+29.11.2026 11:06:13 [Event] 15 cooking recipes loaded
+29.11.2026 11:06:13 [Event] Taste and smell...
+29.11.2026 11:06:13 [Event] 9 metal alloys loaded
+29.11.2026 11:06:13 [Event] Glimmers in the soil...
+29.11.2026 11:06:14 [Event] 1152 grid recipes loaded from 268 files
+29.11.2026 11:06:14 [Event] Grand inventions...
+29.11.2026 11:06:14 [Event] 44 smithing recipes loaded from 43 files
+29.11.2026 11:06:14 [Event] Burning sparks...
+29.11.2026 11:06:14 [Event] 31 clay forming recipes loaded from 31 files
+29.11.2026 11:06:14 [Event] Molded forms...
+29.11.2026 11:06:14 [Event] 12 knapping recipes loaded from 12 files
+29.11.2026 11:06:14 [Event] Simple tools...
+29.11.2026 11:06:14 [Event] 90 barrel recipe recipes loaded from 41 files
+29.11.2026 11:06:15 [Notification] Tags registry was locked.
+29.11.2026 11:06:15 [Notification] Entering runphase AssetsFinalize
+29.11.2026 11:06:15 [Event] Server assets loaded, parsed, registered and finalized
+29.11.2026 11:06:15 [Event] Initialising systems...
+29.11.2026 11:06:15 [Notification] Entering runphase LoadGamePre
+29.11.2026 11:06:15 [Notification] Reloaded 19 weather patterns, 5 wind patterns and 5 weather events
+29.11.2026 11:06:15 [Notification] Started 133 systems on Server:
+29.11.2026 11:06:15 [Notification]     Mod 'overhaullib_2.0.10.zip' (overhaullib):
+29.11.2026 11:06:15 [Notification]         OverhaulLib.OverhaulLibSystem
+29.11.2026 11:06:15 [Notification]         OverhaulLib.Utils.ProtoBufSupport.OpenTKProtoBufSupportSystem
+29.11.2026 11:06:15 [Notification]     Mod 'VSEssentials.dll' (game):
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.Core
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenTerra
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenSnowLayer
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.EntityPartitioning
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ErrorReporter
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenTerraPostProcess
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.ModCompatiblityUtil
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.NoObf.ModJsonPatchLoader
+29.11.2026 11:06:15 [Notification]         FluffyClouds.FluffyCloudsModSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.Systems.ModSystemTfEditFromAttributes
+29.11.2026 11:06:15 [Notification]         Vintagestory.Essentials.PathfindSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.Essentials.PathFindDebug
+29.11.2026 11:06:15 [Notification]         Vintagestory.Essentials.PathfindingAsync
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.JsonExport
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.ModBasicBlocksLoader
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenMaps
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenRockStrataNew
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenHotSprings
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenCreatures
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.ModSystemWorldGenStructures
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemItemRendererOptimizer
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.AiRuntimeConfig
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemSyncHarvestableDropsToClient
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemEmotes
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.LeafBlockDecay
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.POIRegistry
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.RoomRegistry
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.WeatherSystemCommands
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.WeatherSystemServer
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.SystemRemotePlayerTracking
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.WorldMapManager
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenDeposits
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.LoadColorMaps
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenCaves
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenStructures
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.WgenCommands
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenBlockLayers
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenPonds
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ClothManager
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenStructuresPosPass
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenVegetationAndPatches
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenRivulets
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenLightSurvival
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.CollectibleBuffDebug
+29.11.2026 11:06:15 [Notification]     Mod 'VSSurvivalMod.dll' (survival):
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemControlPoints
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.SurvivalCoreSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.Systems.StoryLockableDoor
+29.11.2026 11:06:15 [Notification]         Vintagestory.Client.NoObf.StoryGenFailedSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.UpgradeTasks
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.ChiselBlockBulkSetMaterial
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.ModSystemDetailModeSync
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.NpcControl
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.ModSystemTiledDungeons
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemExplosionAffectedStability
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.MyceliumSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModsystemButterflySpawnCondsExtra
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemFishInstaFlee
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemCatchCreature
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.FishingSupportModSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemGliding
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemSnowShoveling
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemSubTongsDurability
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemSwoopDev
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.Timeswitch
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ClutterBookshelfUtil
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ScreenshakeToClientModSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemResoArchiveCommands
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.StoryStructuresSpawnConditions
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemNPCHairStyling
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemSkinnableAdditions
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemVillagerDebug
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemAuction
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemBlockReinforcement
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.Core
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemBoatingSoundAndRatlineStamina
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.CharacterSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.CustomSpawnConditions
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.VariablesModSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModsystemElevator
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ActivityModSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ActivityEditorSystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemFarming
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemTutorial
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.HeldItemMouseInputHandler
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemCorpseReturnTeleporter
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemNightVision
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.TobiasTeleporter
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModJournal
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.LiquidItemStackRenderer
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemStructureLocator
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModLootRandomizer
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemEntityOwnership
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemRifts
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemRiftWeather
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSleeping
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemSupportBeamPlacer
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.TeleporterManager
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModTemperature
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.SystemTemporalStability
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.TemporalStabilityEffects
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemClimateSpecificTraderTypes
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemWearableStats
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemEditableBook
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.Mechanics.ModSystemWindTurbulence
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.Mechanics.MechanicalPowerMod
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenDungeons
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.GenStoryStructures
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.WgenCommandsExt
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenDevastationLayer
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.RecipeRegistrySystem
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.RecipeLoader
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemFishDepletion
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemWormGrunting
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemFireFromLightning
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemOreMap
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemSnowballs
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.HumanoidOutfits
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.ModSystemDevastationEffects
+29.11.2026 11:06:15 [Notification]         Vintagestory.GameContent.DisableRecipeRegisteringSystem
+29.11.2026 11:06:15 [Notification]     Mod 'VSCreativeMod.dll' (creative):
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.Core
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.WorldEdit.WorldEdit
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenBlockLayersFlat
+29.11.2026 11:06:15 [Notification]         Vintagestory.ServerMods.GenLightCreative
+29.11.2026 11:06:15 [Notification]     Mod 'vintagedoctor_1.9.0.zip' (vintagedoctor):
+29.11.2026 11:06:15 [Notification]         VintageDoctor.VintageDoctorSystem
+29.11.2026 11:06:15 [Notification]     Mod 'jsonpatcheslib_1.5.9.zip' (jsonpatcheslib):
+29.11.2026 11:06:15 [Notification]         JsonPatchLib.JsonPatchLibSystem
+29.11.2026 11:06:15 [Notification]     Mod 'playermodellib_1.25.0.zip' (playermodellib):
+29.11.2026 11:06:15 [Notification]         PlayerModelLib.PlayerModelModSystem
+29.11.2026 11:06:15 [Notification]         PlayerModelLib.CustomModelsSystem
+29.11.2026 11:06:15 [Notification]         PlayerModelLib.LatePlayerModelModSystem
+29.11.2026 11:06:15 [Notification]     Mod 'realistichumans_1.0.0.zip' (realistichumans):
+29.11.2026 11:06:15 [Notification]         RealisticHumans.RealisticHumansModSystem
+29.11.2026 11:06:15 [Event] 26 traits loaded from 1 files
+29.11.2026 11:06:15 [Event] 6 classes loaded from 1 files
+29.11.2026 11:06:17 [Notification] Server map set
+29.11.2026 11:06:17 [Event] A world unbroken...
+29.11.2026 11:06:17 [Notification] Entering runphase GameReady
+29.11.2026 11:06:17 [Notification] Entering runphase WorldReady
+29.11.2026 11:06:17 [Event] The center unfolding...
+29.11.2026 11:06:17 [Event] Starting world generators...
+29.11.2026 11:06:21 [Notification] Reloaded 35 tree generators
+29.11.2026 11:06:21 [Event] Loading 7x7x8 spawn chunks...
+29.11.2026 11:06:21 [Event] 0% (49 in queue)
+29.11.2026 11:06:21 [Event] The carved mountains...
+29.11.2026 11:06:24 [Event] 0% (49 in queue)
+29.11.2026 11:06:24 [Event] The rolling hills...
+29.11.2026 11:06:26 [Event] 0% (81 in queue)
+29.11.2026 11:06:26 [Event] The sheer cliffs...
+29.11.2026 11:06:27 [Event] 0% (113 in queue)
+29.11.2026 11:06:27 [Event] The endless plains...
+29.11.2026 11:06:29 [Event] 0% (149 in queue)
+29.11.2026 11:06:29 [Event] The winter snows...
+29.11.2026 11:06:31 [Event] 0% (175 in queue)
+29.11.2026 11:06:31 [Event] And scorching deserts...
+29.11.2026 11:06:32 [Event] Begin game ticking...
+29.11.2026 11:06:32 [Event] ... it calls to you
+29.11.2026 11:06:32 [Notification] Entering runphase RunGame
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS model config exists
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS config has 'male'
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS config has 'female'
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS vanilla seraph shape loads
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS Player Model Lib is loaded
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS Player Model Lib model list readable
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: shape loads
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: has the 12 key elements
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: keeps every seraph element
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: keeps every attachment point
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: shape has a 'seraph' texture
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: head keeps the vanilla size (hair and faces fit)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: feet on the ground
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: has skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: has the usual skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: every skin part shape exists (137)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: nose and ears use our skin texture
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: skin colour reaches the body, nose and ears
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: model size factor sensible
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: eye height in the world sensible (1.5-1.8 m)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: collision box in the world sensible
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: eyes below the top of the collision box
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: registered with Player Model Lib as realistichumans:male
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: Player Model Lib loaded all 13 skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: in the Realistic Humans group
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: enabled in character creation
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: clothes adjust to the body (BaseShapeCode)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: Player Model Lib measured the key elements
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: has every seraph animation Player Model Lib has here (0 of 0)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: shape loads
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: has the 12 key elements
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: keeps every seraph element
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: keeps every attachment point
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: shape has a 'seraph' texture
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: head keeps the vanilla size (hair and faces fit)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: feet on the ground
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: has skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: has the usual skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: every skin part shape exists (137)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: nose and ears use our skin texture
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: skin colour reaches the body, nose and ears
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: model size factor sensible
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: eye height in the world sensible (1.5-1.8 m)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: collision box in the world sensible
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: eyes below the top of the collision box
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: registered with Player Model Lib as realistichumans:female
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: Player Model Lib loaded all 13 skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: in the Realistic Humans group
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: enabled in character creation
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: clothes adjust to the body (BaseShapeCode)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: Player Model Lib measured the key elements
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: has every seraph animation Player Model Lib has here (0 of 0)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] DONE 52 passed, 0 failed (game 1.22.7)
+29.11.2026 11:06:32 [Notification] Starting server threads
+29.11.2026 11:06:32 [Event] Dedicated Server now running on Port 42420 and all ips!
+29.11.2026 11:06:32 [Event] Return again.
+29.11.2026 11:06:32 [Notification] Please be aware that as of 1.20, servers default configurations have changed - servers no longer register themselves to the public servers list and are invite-only (whitelisted) out of the box. If you desire so, you can enable server advertising with '/serverconfig advertise on' and disable the whitelist mode with '/serverconfig whitelistmode off'
+29.11.2026 11:06:37 [Notification] [vintagedoctor] Check-up after start-up: nothing wrong (85 ms to read the logs and folders).
+29.11.2026 11:06:42 [Warning] Server overloaded. A tick took 650ms to complete.

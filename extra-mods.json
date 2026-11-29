@@ -1,0 +1,17 @@
+{
+  "playermodellib": {
+    "fileName": "playermodellib_1.25.0.zip",
+    "fileUrl": "/download/138329/playermodellib_1.25.0.zip",
+    "recommendedUpgrade": "1.25.0"
+  },
+  "jsonpatcheslib": {
+    "fileName": "jsonpatcheslib_1.5.9.zip",
+    "fileUrl": "/download/115496/jsonpatcheslib_1.5.9.zip",
+    "recommendedUpgrade": "1.5.9"
+  },
+  "overhaullib": {
+    "fileName": "overhaullib_2.0.10.zip",
+    "fileUrl": "/download/104461/overhaullib_2.0.10.zip",
+    "recommendedUpgrade": "2.0.10"
+  }
+}

@@ -1,0 +1,119 @@
+29.11.2026 11:06:02 [Notification] Mods, sorted by dependency: jsonpatcheslib, overhaullib, game, playermodellib, vintagedoctor, creative, survival, realistichumans
+29.11.2026 11:06:02 [Server Notification] Mods, sorted by dependency: jsonpatcheslib, overhaullib, game, playermodellib, vintagedoctor, creative, survival, realistichumans
+29.11.2026 11:06:03 [Notification] External Origins in load order: modorigin@~/work/realistic-humans/realistic-humans/vs/assets/creative/, modorigin@~/work/realistic-humans/realistic-humans/vs/assets/survival/, mod@jsonpatcheslib_1.5.9.zip, mod@overhaullib_2.0.10.zip, mod@playermodellib_1.25.0.zip, mod@vintagedoctor_1.9.0.zip, mod@realistichumans_1.0.0.zip
+29.11.2026 11:06:03 [Server Notification] External Origins in load order: modorigin@~/work/realistic-humans/realistic-humans/vs/assets/creative/, modorigin@~/work/realistic-humans/realistic-humans/vs/assets/survival/, mod@jsonpatcheslib_1.5.9.zip, mod@overhaullib_2.0.10.zip, mod@playermodellib_1.25.0.zip, mod@vintagedoctor_1.9.0.zip, mod@realistichumans_1.0.0.zip
+29.11.2026 11:06:03.118 [VerboseDebug] [realistichumans] Check for mod systems in mod /tmp/tmp.ulXfAaWU4g/data/Cache/unpack/realistichumans_1.0.0.zip_7ced37072788/RealisticHumans.dll
+29.11.2026 11:06:03.118 [VerboseDebug] [realistichumans] Loaded assembly /tmp/tmp.ulXfAaWU4g/data/Cache/unpack/realistichumans_1.0.0.zip_7ced37072788/RealisticHumans.dll
+29.11.2026 11:06:03.176 [VerboseDebug] Instantiate mod systems for realistichumans
+29.11.2026 11:06:15 [Notification]         RealisticHumans.RealisticHumansModSystem
+29.11.2026 11:06:15 [Notification]     Mod 'realistichumans_1.0.0.zip' (realistichumans):
+29.11.2026 11:06:15 [Server Notification]         RealisticHumans.RealisticHumansModSystem
+29.11.2026 11:06:15 [Server Notification]     Mod 'realistichumans_1.0.0.zip' (realistichumans):
+29.11.2026 11:06:15.483 [VerboseDebug] Starting system: RealisticHumansModSystem
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] DONE 52 passed, 0 failed (game 1.22.7)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS Player Model Lib is loaded
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS Player Model Lib model list readable
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS config has 'female'
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS config has 'male'
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: Player Model Lib loaded all 13 skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: Player Model Lib measured the key elements
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: clothes adjust to the body (BaseShapeCode)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: collision box in the world sensible
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: enabled in character creation
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: every skin part shape exists (137)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: eye height in the world sensible (1.5-1.8 m)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: eyes below the top of the collision box
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: feet on the ground
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: has every seraph animation Player Model Lib has here (0 of 0)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: has skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: has the 12 key elements
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: has the usual skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: head keeps the vanilla size (hair and faces fit)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: in the Realistic Humans group
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: keeps every attachment point
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: keeps every seraph element
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: model size factor sensible
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: nose and ears use our skin texture
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: registered with Player Model Lib as realistichumans:female
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: shape has a 'seraph' texture
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: shape loads
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS female: skin colour reaches the body, nose and ears
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: Player Model Lib loaded all 13 skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: Player Model Lib measured the key elements
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: clothes adjust to the body (BaseShapeCode)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: collision box in the world sensible
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: enabled in character creation
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: every skin part shape exists (137)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: eye height in the world sensible (1.5-1.8 m)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: eyes below the top of the collision box
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: feet on the ground
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: has every seraph animation Player Model Lib has here (0 of 0)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: has skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: has the 12 key elements
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: has the usual skin parts
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: head keeps the vanilla size (hair and faces fit)
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: in the Realistic Humans group
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: keeps every attachment point
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: keeps every seraph element
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: model size factor sensible
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: nose and ears use our skin texture
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: registered with Player Model Lib as realistichumans:male
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: shape has a 'seraph' texture
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: shape loads
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS male: skin colour reaches the body, nose and ears
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS model config exists
+29.11.2026 11:06:32 [Notification] [realistichumans] [selftest] PASS vanilla seraph shape loads
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] DONE 52 passed, 0 failed (game 1.22.7)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS Player Model Lib is loaded
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS Player Model Lib model list readable
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS config has 'female'
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS config has 'male'
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: Player Model Lib loaded all 13 skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: Player Model Lib measured the key elements
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: clothes adjust to the body (BaseShapeCode)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: collision box in the world sensible
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: enabled in character creation
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: every skin part shape exists (137)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: eye height in the world sensible (1.5-1.8 m)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: eyes below the top of the collision box
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: feet on the ground
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: has every seraph animation Player Model Lib has here (0 of 0)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: has skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: has the 12 key elements
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: has the usual skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: head keeps the vanilla size (hair and faces fit)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: in the Realistic Humans group
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: keeps every attachment point
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: keeps every seraph element
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: model size factor sensible
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: nose and ears use our skin texture
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: registered with Player Model Lib as realistichumans:female
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: shape has a 'seraph' texture
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: shape loads
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: skin colour reaches the body, nose and ears
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: Player Model Lib loaded all 13 skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: Player Model Lib measured the key elements
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: clothes adjust to the body (BaseShapeCode)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: collision box in the world sensible
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: enabled in character creation
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: every skin part shape exists (137)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: eye height in the world sensible (1.5-1.8 m)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: eyes below the top of the collision box
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: feet on the ground
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: has every seraph animation Player Model Lib has here (0 of 0)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: has skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: has the 12 key elements
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: has the usual skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: head keeps the vanilla size (hair and faces fit)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: in the Realistic Humans group
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: keeps every attachment point
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: keeps every seraph element
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: model size factor sensible
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: nose and ears use our skin texture
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: registered with Player Model Lib as realistichumans:male
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: shape has a 'seraph' texture
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: shape loads
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: skin colour reaches the body, nose and ears
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS model config exists
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS vanilla seraph shape loads
+realistichumans  1.0.0    Realistic Humans      realistichumans_1.0.0.zip  game@1.22.0, playermodellib@1.25.0        pieman8072        https://mods.vintagestory.at/realistichumans

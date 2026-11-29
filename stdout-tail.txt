@@ -1,0 +1,150 @@
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemResoArchiveCommands
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.StoryStructuresSpawnConditions
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemNPCHairStyling
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemSkinnableAdditions
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemVillagerDebug
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemAuction
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemBlockReinforcement
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.Core
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemBoatingSoundAndRatlineStamina
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.CharacterSystem
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.CustomSpawnConditions
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.VariablesModSystem
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModsystemElevator
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ActivityModSystem
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ActivityEditorSystem
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemFarming
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemTutorial
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.HeldItemMouseInputHandler
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemCorpseReturnTeleporter
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemNightVision
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.TobiasTeleporter
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModJournal
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.LiquidItemStackRenderer
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemStructureLocator
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModLootRandomizer
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemEntityOwnership
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemRifts
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemRiftWeather
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSleeping
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemSupportBeamPlacer
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.TeleporterManager
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModTemperature
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.SystemTemporalStability
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.TemporalStabilityEffects
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemClimateSpecificTraderTypes
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemWearableStats
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemEditableBook
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.Mechanics.ModSystemWindTurbulence
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.Mechanics.MechanicalPowerMod
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.ServerMods.GenDungeons
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.GenStoryStructures
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.ServerMods.WgenCommandsExt
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.ServerMods.GenDevastationLayer
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.RecipeRegistrySystem
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.ServerMods.RecipeLoader
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemFishDepletion
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemWormGrunting
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemFireFromLightning
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemOreMap
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemSnowballs
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.HumanoidOutfits
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.ModSystemDevastationEffects
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.GameContent.DisableRecipeRegisteringSystem
+29.11.2026 11:06:15 [Server Notification]     Mod 'VSCreativeMod.dll' (creative):
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.ServerMods.Core
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.ServerMods.WorldEdit.WorldEdit
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.ServerMods.GenBlockLayersFlat
+29.11.2026 11:06:15 [Server Notification]         Vintagestory.ServerMods.GenLightCreative
+29.11.2026 11:06:15 [Server Notification]     Mod 'vintagedoctor_1.9.0.zip' (vintagedoctor):
+29.11.2026 11:06:15 [Server Notification]         VintageDoctor.VintageDoctorSystem
+29.11.2026 11:06:15 [Server Notification]     Mod 'jsonpatcheslib_1.5.9.zip' (jsonpatcheslib):
+29.11.2026 11:06:15 [Server Notification]         JsonPatchLib.JsonPatchLibSystem
+29.11.2026 11:06:15 [Server Notification]     Mod 'playermodellib_1.25.0.zip' (playermodellib):
+29.11.2026 11:06:15 [Server Notification]         PlayerModelLib.PlayerModelModSystem
+29.11.2026 11:06:15 [Server Notification]         PlayerModelLib.CustomModelsSystem
+29.11.2026 11:06:15 [Server Notification]         PlayerModelLib.LatePlayerModelModSystem
+29.11.2026 11:06:15 [Server Notification]     Mod 'realistichumans_1.0.0.zip' (realistichumans):
+29.11.2026 11:06:15 [Server Notification]         RealisticHumans.RealisticHumansModSystem
+29.11.2026 11:06:15 [Server Event] 26 traits loaded from 1 files
+29.11.2026 11:06:15 [Server Event] 6 classes loaded from 1 files
+29.11.2026 11:06:17 [Server Debug] Loading leaf block decay system
+29.11.2026 11:06:17 [Server Debug] Finished loading leaf block decay system
+29.11.2026 11:06:17 [Server Debug] Block simulation loaded blocks
+29.11.2026 11:06:17 [Server Debug] Block simulation loaded items
+29.11.2026 11:06:17 [Server Notification] Server map set
+29.11.2026 11:06:17 [Server Debug] Unique crafting ingredients count: 1887
+29.11.2026 11:06:17 [Server Notification] Entering runphase GameReady
+29.11.2026 11:06:17 [Server Notification] Entering runphase WorldReady
+29.11.2026 11:06:17 [Server Event] Starting world generators...
+29.11.2026 11:06:18 [Server Debug] Dungeon TileGenerator-big66-blastfurnace-main Setting RequireClosed to c-ul-ste,c-ur-smy,c-ul-wop,s-lr-wop,m-ene,m-smy,c-ul-gec,c-dl-smy,s-lr-smy,s-ud-smy,66gm,s-lr-ste,s-ud-ste,s-ud-wop,inc-dr-ste,m-wop,c-ul-smy,inc-dl-smy,inc-ur-ste,inc-dl-wop,m-ste,inc-dr-smy,,66gc-rp-lw,66gs-lp-rw,66gc-lp-lw,66gs-rp-lw,66gc-rp-rw,66gs-lp-lw,epstr-ud-ene,epstd-lr-ene,66gs-rp-rw,66gc-lp-rw,lpstd-lr-ene,lpstr-ud-ene,lpctr-ul-ene,lpctd-ul-ene,rpstd-lr-ene,rpstr-ud-ene,rpctr-ul-ene,rpctd-ul-ene
+29.11.2026 11:06:19 [Server Debug] Dungeon TileGenerator-big66-blastfurnace-main Setting RequireClosed to c-ul-ste,c-ur-smy,c-ul-wop,m-ene,m-smy,s-lr-wop,c-ul-gec,s-lr-smy,s-ud-smy,66gm,s-lr-ste,s-ud-wop,m-wop,s-ud-ste,inc-dl-smy,inc-dl-wop,m-ste,c-ul-smy,inc-dr-smy,,66gc-rp-lw,66gc-lp-lw,66gs-rp-lw,66gc-rp-rw,66gs-lp-lw,epstr-ud-ene,epstd-lr-ene,lpstd-lr-ene,lpstr-ud-ene,lpctr-ul-ene,lpctd-ul-ene,rpstd-lr-ene,rpstr-ud-ene,rpctr-ul-ene,rpctd-ul-ene
+29.11.2026 11:06:21 [Server Notification] Reloaded 35 tree generators
+29.11.2026 11:06:21 [Server Event] Loading 7x7x8 spawn chunks...
+29.11.2026 11:06:21 [Server Event] 0% (49 in queue)
+29.11.2026 11:06:24 [Server Event] 0% (49 in queue)
+29.11.2026 11:06:26 [Server Event] 0% (81 in queue)
+29.11.2026 11:06:27 [Server Event] 0% (113 in queue)
+29.11.2026 11:06:29 [Server Event] 0% (149 in queue)
+29.11.2026 11:06:31 [Server Event] 0% (175 in queue)
+29.11.2026 11:06:32 [Server Event] Begin game ticking...
+29.11.2026 11:06:32 [Server Notification] Entering runphase RunGame
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS model config exists
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS config has 'male'
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS config has 'female'
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS vanilla seraph shape loads
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS Player Model Lib is loaded
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS Player Model Lib model list readable
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: shape loads
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: has the 12 key elements
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: keeps every seraph element
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: keeps every attachment point
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: shape has a 'seraph' texture
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: head keeps the vanilla size (hair and faces fit)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: feet on the ground
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: has skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: has the usual skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: every skin part shape exists (137)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: nose and ears use our skin texture
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: skin colour reaches the body, nose and ears
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: model size factor sensible
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: eye height in the world sensible (1.5-1.8 m)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: collision box in the world sensible
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: eyes below the top of the collision box
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: registered with Player Model Lib as realistichumans:male
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: Player Model Lib loaded all 13 skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: in the Realistic Humans group
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: enabled in character creation
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: clothes adjust to the body (BaseShapeCode)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: Player Model Lib measured the key elements
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS male: has every seraph animation Player Model Lib has here (0 of 0)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: shape loads
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: has the 12 key elements
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: keeps every seraph element
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: keeps every attachment point
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: shape has a 'seraph' texture
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: head keeps the vanilla size (hair and faces fit)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: feet on the ground
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: has skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: has the usual skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: every skin part shape exists (137)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: nose and ears use our skin texture
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: skin colour reaches the body, nose and ears
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: model size factor sensible
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: eye height in the world sensible (1.5-1.8 m)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: collision box in the world sensible
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: eyes below the top of the collision box
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: registered with Player Model Lib as realistichumans:female
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: Player Model Lib loaded all 13 skin parts
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: in the Realistic Humans group
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: enabled in character creation
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: clothes adjust to the body (BaseShapeCode)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: Player Model Lib measured the key elements
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] PASS female: has every seraph animation Player Model Lib has here (0 of 0)
+29.11.2026 11:06:32 [Server Notification] [realistichumans] [selftest] DONE 52 passed, 0 failed (game 1.22.7)
+29.11.2026 11:06:32 [Server Notification] Starting server threads
+29.11.2026 11:06:32 [Server Event] Dedicated Server now running on Port 42420 and all ips!
+29.11.2026 11:06:32 [Server Notification] Please be aware that as of 1.20, servers default configurations have changed - servers no longer register themselves to the public servers list and are invite-only (whitelisted) out of the box. If you desire so, you can enable server advertising with '/serverconfig advertise on' and disable the whitelist mode with '/serverconfig whitelistmode off'
+29.11.2026 11:06:37 [Server Notification] [vintagedoctor] Check-up after start-up: nothing wrong (85 ms to read the logs and folders).
+29.11.2026 11:06:42 [Server Warning] Server overloaded. A tick took 650ms to complete.

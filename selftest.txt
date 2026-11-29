@@ -1,0 +1,53 @@
+PASS model config exists
+PASS config has 'male'
+PASS config has 'female'
+PASS vanilla seraph shape loads
+PASS Player Model Lib is loaded
+PASS Player Model Lib model list readable
+PASS male: shape loads
+PASS male: has the 12 key elements
+PASS male: keeps every seraph element
+PASS male: keeps every attachment point
+PASS male: shape has a 'seraph' texture
+PASS male: head keeps the vanilla size (hair and faces fit)
+PASS male: feet on the ground
+PASS male: has skin parts
+PASS male: has the usual skin parts
+PASS male: every skin part shape exists (137)
+PASS male: nose and ears use our skin texture
+PASS male: skin colour reaches the body, nose and ears
+PASS male: model size factor sensible
+PASS male: eye height in the world sensible (1.5-1.8 m)
+PASS male: collision box in the world sensible
+PASS male: eyes below the top of the collision box
+PASS male: registered with Player Model Lib as realistichumans:male
+PASS male: Player Model Lib loaded all 13 skin parts
+PASS male: in the Realistic Humans group
+PASS male: enabled in character creation
+PASS male: clothes adjust to the body (BaseShapeCode)
+PASS male: Player Model Lib measured the key elements
+PASS male: has every seraph animation Player Model Lib has here (0 of 0)
+PASS female: shape loads
+PASS female: has the 12 key elements
+PASS female: keeps every seraph element
+PASS female: keeps every attachment point
+PASS female: shape has a 'seraph' texture
+PASS female: head keeps the vanilla size (hair and faces fit)
+PASS female: feet on the ground
+PASS female: has skin parts
+PASS female: has the usual skin parts
+PASS female: every skin part shape exists (137)
+PASS female: nose and ears use our skin texture
+PASS female: skin colour reaches the body, nose and ears
+PASS female: model size factor sensible
+PASS female: eye height in the world sensible (1.5-1.8 m)
+PASS female: collision box in the world sensible
+PASS female: eyes below the top of the collision box
+PASS female: registered with Player Model Lib as realistichumans:female
+PASS female: Player Model Lib loaded all 13 skin parts
+PASS female: in the Realistic Humans group
+PASS female: enabled in character creation
+PASS female: clothes adjust to the body (BaseShapeCode)
+PASS female: Player Model Lib measured the key elements
+PASS female: has every seraph animation Player Model Lib has here (0 of 0)
+DONE 52 passed, 0 failed (game 1.22.7)

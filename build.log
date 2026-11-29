@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  Restored /home/runner/work/realistic-humans/realistic-humans/RealisticHumans.csproj (in 78 ms).
+  RealisticHumans -> /home/runner/work/realistic-humans/realistic-humans/bin/Release/RealisticHumans.dll
+  Zipping directory "/home/runner/work/realistic-humans/realistic-humans/obj/package/" to "/home/runner/work/realistic-humans/realistic-humans/bin/Release/realistichumans_1.0.0.zip".
+  Packaged mod: /home/runner/work/realistic-humans/realistic-humans/bin/Release/realistichumans_1.0.0.zip
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.44
