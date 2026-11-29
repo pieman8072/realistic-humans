@@ -148,6 +148,22 @@ namespace RealisticHumans
             Check($"{model}: every skin part shape exists ({shapesChecked})", missingShapes.Count == 0 && shapesChecked > 0,
                 missingShapes.Count == 0 ? "no shape parts found" : string.Join("; ", missingShapes.Take(10)));
 
+            // Player Model Lib lays the skin over each part's own texture pixel for pixel, so every part the skin
+            // targets must use our full-size skin texture, not the vanilla 64x152 one.
+            List<string> wrongTex = new List<string>();
+            foreach (string target in new[] { "nose", "ears" })
+            {
+                JObject part = parts.OfType<JObject>().FirstOrDefault(p => (string)p["code"] == target);
+                string template = (string)part?["shapeTemplate"]?["base"];
+                foreach (JObject variant in (part?["variants"] as JArray ?? new JArray()).OfType<JObject>())
+                {
+                    Shape s = LoadShape(ShapeAsset(template.Replace("{code}", (string)variant["code"])));
+                    if (s?.Textures == null || !s.Textures.TryGetValue("seraph", out AssetLocation tex)) continue;
+                    if (tex.Domain != RealisticHumansModSystem.ModId) wrongTex.Add($"{target}/{variant["code"]} uses {tex}");
+                }
+            }
+            Check($"{model}: nose and ears use our skin texture", wrongTex.Count == 0, string.Join("; ", wrongTex));
+
             JObject baseskin = parts.OfType<JObject>().FirstOrDefault(p => (string)p["code"] == "baseskin");
             JArray targets = baseskin?["targetSkinParts"] as JArray;
             bool targetsOk = targets != null && targets.Select(t => (string)t).Contains("base")
@@ -158,13 +174,18 @@ namespace RealisticHumans
 
         private void CheckSizes(string model, JObject m)
         {
+            // Player Model Lib multiplies EyeHeight and CollisionBox by ModelSizeFactor (and the size slider),
+            // so check what the player actually gets in the world at the default size.
             double msf = (double?)m["ModelSizeFactor"] ?? 1;
-            double eye = (double?)m["EyeHeight"] ?? 0;
+            double eye = ((double?)m["EyeHeight"] ?? 0) * msf;
             JArray box = m["CollisionBox"] as JArray;
+            double boxW = box != null && box.Count == 2 ? (double)box[0] * msf : 0;
+            double boxH = box != null && box.Count == 2 ? (double)box[1] * msf : 0;
             Check($"{model}: model size factor sensible", msf > 0.7 && msf < 0.95, msf.ToString("0.###"));
-            Check($"{model}: eye height sensible", eye > 1.4 && eye < 1.8, eye.ToString("0.###"));
-            Check($"{model}: eyes below the top of the collision box", box != null && box.Count == 2 && eye < (double)box[1],
-                box == null ? "no CollisionBox" : $"eye {eye:0.##} vs box height {(double)box[1]:0.##}");
+            Check($"{model}: eye height in the world sensible (1.5-1.8 m)", eye > 1.5 && eye < 1.8, eye.ToString("0.###"));
+            Check($"{model}: collision box in the world sensible", boxH > 1.65 && boxH < 1.95 && boxW > 0.5 && boxW < 0.7,
+                $"{boxW:0.###} x {boxH:0.###}");
+            Check($"{model}: eyes below the top of the collision box", eye < boxH, $"eye {eye:0.##} vs box height {boxH:0.##}");
         }
 
         private void CheckPml(string model, JObject m, IDictionary pmlModels)

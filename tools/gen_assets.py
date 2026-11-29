@@ -268,7 +268,7 @@ def faces_of(shape, ename):
     return {k: v for k, v in (e.get("faces") or {}).items() if v.get("enabled", True)}
 
 
-def paint_skin(shape, sex, tone, lip, vanilla_skin=None):
+def paint_skin(shape, sex, tone, lip):
     cv = Canvas(tone, lip)
     female = sex == "female"
     skin = cv.base
@@ -318,9 +318,8 @@ def paint_skin(shape, sex, tone, lip, vanilla_skin=None):
         f = F("Head", side)
         front = (lambda a: a) if side == "north" else (lambda a: 1 - a)
         fa = front(f.a)
-        f.mul(1 - 0.10 * (fa > 0.92) * smoothstep(0.92, 1.0, fa) * 0)  # (kept for symmetry)
         f.mul(1 - 0.08 * np.exp(-((fa - 0.7) / 0.12) ** 2) * smoothstep(0.0, 1.2, f.Y) * (1 - smoothstep(1.5, 2.5, f.Y)))  # jaw
-        ear_u = (1 - 0.42) if side == "north" else 0.42
+        ear_u = (1 - 0.55) if side == "north" else 0.55   # a = 1 is the front on north faces, 0 on south
         g = np.exp(-(((f.a - ear_u) * f.w / 0.55) ** 2 + ((f.Y - 2.25) / 0.85) ** 2))
         f.mul(1 - 0.06 * g + 0.05 * np.exp(-(((f.a - ear_u) * f.w / 0.3) ** 2 + ((f.Y - 2.3) / 0.5) ** 2)))
         f.tint_blob(rose, ear_u * f.w, 2.25, 0.4, 0.7, 0.12)
@@ -466,8 +465,6 @@ def paint_skin(shape, sex, tone, lip, vanilla_skin=None):
             f.band_y(wrist - 0.12, wrist + 0.05, 0.06, -0.06)                # wrist crease
             m = 1 - smoothstep(wrist - 0.3, wrist + 0.4, f.Y)               # hand mask
             f.blend(np.clip(skin * np.array([1.03, 0.97, 0.95]), 0, 1), 0.25 * m)
-            f.mul(1 - 0.04 * smoothstep(wrist + 0.5, H * 0.9, f.Y))         # forearm darker up top is wrong; keep subtle
-            f.mul(1 + 0.04 * smoothstep(wrist + 0.5, H * 0.9, f.Y))
             if fn == "west":
                 f.line((0.2, H - 0.25), (f.w - 0.2, H - 0.3), 0.08, -0.07)   # elbow crease
                 # thumb
@@ -557,24 +554,17 @@ def paint_skin(shape, sex, tone, lip, vanilla_skin=None):
                 f.line((f.w / 2, H * 0.45), (f.w / 2, foot + 0.3), 0.12, 0.04)  # achilles
                 f.blob(f.w / 2, 0.4, f.w * 0.3, 0.35, 0.05)
             if fn in (inner, outer):
-                fwd = 1 if (fn == "north") else 0          # where the toes are along u (front = -x)
-                fu = (1 - f.a) if fn == "north" else f.a   # 0 at the back ... 1 at the front
+                fu = f.a if fn == "north" else (1 - f.a)   # 0 at the back ... 1 at the front (toes)
                 f.mul(1 + 0.05 * np.exp(-(((fu - 0.25) * f.w / 0.35) ** 2 + ((f.Y - foot - 0.15) / 0.22) ** 2)))  # ankle bone
                 f.mul(1 + 0.05 * smoothstep(0.55, 0.9, fu) * (1 - smoothstep(foot, foot + 0.6, f.Y)))
                 if fn == inner:                                              # arch
                     ar = np.exp(-(((fu - 0.55) * f.w / 0.9) ** 2 + ((f.Y - 0.15) / 0.22) ** 2))
                     f.mul(1 - 0.10 * ar)
-                f.blob(0, 0, 0.01, 0.01, 0)
                 f.mul(1 + 0.04 * np.exp(-((fu - 0.85) * f.w / 0.7) ** 2) * (f.Y < H * 0.6) * (f.Y > foot + 0.4))  # shin
 
     img = cv.render()
     alpha = np.full(img.shape[:2] + (1,), 255, np.uint8)
     rgba = np.concatenate([img, alpha], axis=2)
-    # keep the vanilla non-skin swatches (top corners) so anything that samples them still works
-    if vanilla_skin is not None:
-        v = np.array(vanilla_skin.convert("RGBA").resize((TEX_W * RES, TEX_H * RES), Image.NEAREST))
-        for (u1, v1, u2, v2) in ((0, 0, 4, 4), (28, 0, 32, 8)):
-            rgba[v1 * RES:v2 * RES, u1 * RES:u2 * RES] = v[v1 * RES:v2 * RES, u1 * RES:u2 * RES]
     return Image.fromarray(rgba, "RGBA")
 
 
@@ -769,7 +759,7 @@ def model_config(sex, vparts, shape):
     parts = []
     parts.append({
         "code": "baseskin", "type": "texture", "textureTarget": "seraph",
-        "targetSkinParts": ["base", "nose", "ears"], "overlayTexture": False,
+        "targetSkinParts": ["base", "nose", "ears"], "overlayTexture": False, "priority": 0,
         "variants": [{"code": f"tone{i + 1:02d}", "texture": f"{tex}/skin-tone{i + 1:02d}",
                       "color": int("%03d%03d%03d" % SKIN_TONES[i][0])} for i in range(len(SKIN_TONES))],
     })
@@ -780,7 +770,7 @@ def model_config(sex, vparts, shape):
     })
     parts.append({
         "code": "underwear", "type": "texture", "textureTarget": "seraph", "targetSkinParts": ["base"],
-        "overlayTexture": True, "overlayMode": "Normal", "useDropDown": True,
+        "overlayTexture": True, "overlayMode": "Normal", "useDropDown": True, "priority": 1,
         "variants": [{"code": u, "texture": f"{tex}/underwear-{u}"} for u in UNDERWEAR[sex]],
     })
     for code in ("voicetype", "voicepitch"):
@@ -804,10 +794,10 @@ def model_config(sex, vparts, shape):
     parts.append({"code": "facialexpression", "type": "shape",
                   "variants": [{"code": c, "shape": {"base": f"playermodellib:seraphfaces/{c}"}} for c in FACES]})
     parts.append({"code": "nose", "type": "shape", "useDropDown": True,
-                  "shapeTemplate": {"base": "game:entity/humanoid/seraphskinparts/nose/{code}"},
+                  "shapeTemplate": {"base": f"{MODID}:entity/humanoid/{MODID}/nose/{{code}}"},
                   "variants": [{"code": n} for n in NOSES]})
     parts.append({"code": "ears", "type": "shape", "useDropDown": True,
-                  "shapeTemplate": {"base": "game:entity/humanoid/seraphskinparts/ears/{code}"},
+                  "shapeTemplate": {"base": f"{MODID}:entity/humanoid/{MODID}/ears/{{code}}"},
                   "variants": [{"code": n} for n in EARS]})
     # female: beard/mustache default to none (first variant); hair defaults are the vanilla order
 
@@ -822,8 +812,10 @@ def model_config(sex, vparts, shape):
         "Icon": f"{MODID}:icons/{sex}",
         "GroupIcon": f"{MODID}:icons/group",
         "SkinnableParts": parts,
-        "CollisionBox": body["collision"],
-        "EyeHeight": round(eye_m, 3),
+        # Player Model Lib multiplies EyeHeight and CollisionBox by ModelSizeFactor (and the size slider),
+        # so these are the unscaled values that come out right after that.
+        "CollisionBox": [round(body["collision"][0] / msf, 3), round(body["collision"][1] / msf, 3)],
+        "EyeHeight": round(eye_m / msf, 3),
         "SizeRange": [0.9, 1.1],
         "MaxCollisionBox": [0.8, 1.99],
         "MinCollisionBox": [0.1, 0.1],
@@ -891,6 +883,35 @@ def make_icons(root, shapes, skins):
     return busts
 
 
+# ============================================================== nose and ear shapes
+
+def copy_face_parts(vdir, A):
+    """Copies of the vanilla nose and ear shapes that use our skin texture.
+
+    The vanilla ones use the 64x152 vanilla skin, and Player Model Lib lays the skin colour over a part's texture
+    pixel for pixel without resizing, so our 256x608 skin would land on the wrong pixels (a black nose). With our
+    texture as their base the sizes match. Geometry and UVs are unchanged.
+    """
+    for kind, codes in (("nose", NOSES), ("ears", EARS)):
+        src = None
+        for cand in (os.path.join(vdir, "shapes", "entity", "humanoid", "seraphskinparts", kind),
+                     os.path.join(vdir, "shapes", "seraphskinparts", kind)):
+            if os.path.isdir(cand):
+                src = cand
+        if src is None:
+            raise SystemExit(f"vanilla {kind} shapes not found under {vdir}")
+        out = os.path.join(A, "shapes", "entity", "humanoid", MODID, kind)
+        os.makedirs(out, exist_ok=True)
+        for code in codes:
+            shape = load_json(os.path.join(src, f"{code}.json"))
+            shape.pop("editor", None)
+            shape["textureWidth"], shape["textureHeight"] = TEX_W, TEX_H
+            shape["textureSizes"] = {"seraph": [TEX_W, TEX_H]}
+            shape["textures"] = {"seraph": f"{MODID}:entity/humanoid/{MODID}/male/skin-tone04"}
+            with open(os.path.join(out, f"{code}.json"), "w", encoding="utf-8") as fh:
+                json.dump(shape, fh, indent=1)
+
+
 # ============================================================== main
 
 def main():
@@ -901,11 +922,6 @@ def main():
     if not os.path.exists(pj):
         pj = os.path.join(vdir, "entities", "player.json")
     vparts = parts_from_vanilla(load_json(pj))
-    vskin = None
-    for cand in ("textures/entity/humanoid/seraphskinparts/body/skin1.png", "textures/seraphskinparts/body/skin1.png"):
-        if os.path.exists(os.path.join(vdir, cand)):
-            vskin = Image.open(os.path.join(vdir, cand))
-
     A = os.path.join(root, "assets", MODID)
     shapes, skins, configs, info = {}, {}, {}, {}
     for sex in ("male", "female"):
@@ -918,13 +934,15 @@ def main():
         td = os.path.join(A, "textures", "entity", "humanoid", MODID, sex)
         os.makedirs(td, exist_ok=True)
         for i, (tone, lip) in enumerate(SKIN_TONES):
-            img = paint_skin(shape, sex, tone, lip, vskin)
+            img = paint_skin(shape, sex, tone, lip)
             img.save(os.path.join(td, f"skin-tone{i + 1:02d}.png"), optimize=True)
             if i == 3:
                 skins[sex] = img
         for u in UNDERWEAR[sex]:
             paint_underwear(shape, sex, u).save(os.path.join(td, f"underwear-{u}.png"), optimize=True)
         configs[sex], info[sex] = model_config(sex, vparts, shape)
+
+    copy_face_parts(vdir, A)
 
     cd = os.path.join(A, "config", "customplayermodels")
     os.makedirs(cd, exist_ok=True)

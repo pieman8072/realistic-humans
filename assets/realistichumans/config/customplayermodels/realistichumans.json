@@ -16,6 +16,7 @@
           "ears"
         ],
         "overlayTexture": false,
+        "priority": 0,
         "variants": [
           {
             "code": "tone01",
@@ -151,6 +152,7 @@
         "overlayTexture": true,
         "overlayMode": "Normal",
         "useDropDown": true,
+        "priority": 1,
         "variants": [
           {
             "code": "briefs",
@@ -808,7 +810,7 @@
         "type": "shape",
         "useDropDown": true,
         "shapeTemplate": {
-          "base": "game:entity/humanoid/seraphskinparts/nose/{code}"
+          "base": "realistichumans:entity/humanoid/realistichumans/nose/{code}"
         },
         "variants": [
           {
@@ -839,7 +841,7 @@
         "type": "shape",
         "useDropDown": true,
         "shapeTemplate": {
-          "base": "game:entity/humanoid/seraphskinparts/ears/{code}"
+          "base": "realistichumans:entity/humanoid/realistichumans/ears/{code}"
         },
         "variants": [
           {
@@ -855,10 +857,10 @@
       }
     ],
     "CollisionBox": [
-      0.6,
-      1.85
+      0.732,
+      2.257
     ],
-    "EyeHeight": 1.686,
+    "EyeHeight": 2.056,
     "SizeRange": [
       0.9,
       1.1
@@ -894,6 +896,7 @@
           "ears"
         ],
         "overlayTexture": false,
+        "priority": 0,
         "variants": [
           {
             "code": "tone01",
@@ -1029,6 +1032,7 @@
         "overlayTexture": true,
         "overlayMode": "Normal",
         "useDropDown": true,
+        "priority": 1,
         "variants": [
           {
             "code": "bikini",
@@ -1686,7 +1690,7 @@
         "type": "shape",
         "useDropDown": true,
         "shapeTemplate": {
-          "base": "game:entity/humanoid/seraphskinparts/nose/{code}"
+          "base": "realistichumans:entity/humanoid/realistichumans/nose/{code}"
         },
         "variants": [
           {
@@ -1717,7 +1721,7 @@
         "type": "shape",
         "useDropDown": true,
         "shapeTemplate": {
-          "base": "game:entity/humanoid/seraphskinparts/ears/{code}"
+          "base": "realistichumans:entity/humanoid/realistichumans/ears/{code}"
         },
         "variants": [
           {
@@ -1733,10 +1737,10 @@
       }
     ],
     "CollisionBox": [
-      0.6,
-      1.75
+      0.764,
+      2.227
     ],
-    "EyeHeight": 1.572,
+    "EyeHeight": 2.001,
     "SizeRange": [
       0.9,
       1.1

@@ -109,25 +109,22 @@ def main():
             glob.glob(os.path.join(vdir, "entities", "humanoid", "player.json"))
         if pj:
             shutil.copy(pj[0], os.path.join(vv, "entities", "humanoid", "player.json"))
-            if caroot and os.path.exists(os.path.join(caroot, "textures", "entity", "humanoid", "seraphskinparts", "body", "skin1.png")):
-                os.makedirs(os.path.join(vv, "textures", "entity", "humanoid", "seraphskinparts", "body"))
-                shutil.copy(os.path.join(caroot, "textures", "entity", "humanoid", "seraphskinparts", "body", "skin1.png"),
-                            os.path.join(vv, "textures", "entity", "humanoid", "seraphskinparts", "body"))
-                out = os.path.join(tmp, "out")
-                os.makedirs(out)
-                r = subprocess.run([sys.executable, os.path.join(root, "tools", "gen_assets.py"), out, vv],
-                                   capture_output=True, text=True)
-                if r.returncode != 0:
-                    err("tools/gen_assets.py failed:\n" + r.stdout + r.stderr)
-                else:
-                    print(r.stdout.strip())
-                    diff = compare_trees(os.path.join(out, "assets"), os.path.join(root, "assets"))
-                    if diff:
-                        err("generated assets are out of date (re-run tools/gen_assets.py and commit): " + ", ".join(diff[:12]))
-                    else:
-                        print("Generated assets are up to date")
+            for kind in ("nose", "ears"):
+                shutil.copytree(os.path.join(vdir, "shapes", "entity", "humanoid", "seraphskinparts", kind),
+                                os.path.join(vv, "shapes", "entity", "humanoid", "seraphskinparts", kind))
+            out = os.path.join(tmp, "out")
+            os.makedirs(out)
+            r = subprocess.run([sys.executable, os.path.join(root, "tools", "gen_assets.py"), out, vv],
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                err("tools/gen_assets.py failed:\n" + r.stdout + r.stderr)
             else:
-                warn("vanilla skin texture not available: generated assets not re-checked")
+                print(r.stdout.strip())
+                diff = compare_trees(os.path.join(out, "assets"), os.path.join(root, "assets"))
+                if diff:
+                    err("generated assets are out of date (re-run tools/gen_assets.py and commit): " + ", ".join(diff[:12]))
+                else:
+                    print("Generated assets are up to date")
         else:
             warn("player.json not found: generated assets not re-checked")
 
@@ -206,6 +203,8 @@ def main():
                             err(f"{pw}: sound '{v['sound']}' has no domain")
                         else:
                             check_sound(v["sound"], tex_roots, f"{pw} '{vc}'")
+            if typ == "texture" and part.get("textureTarget") == "seraph":
+                check_overlay_targets(pw, part, m, shape_roots, tex_roots)
             tt = part.get("targetSkinParts")
             if tt:
                 codes = {p["code"] for p in m["SkinnableParts"]}
@@ -239,6 +238,41 @@ def check_shape(what, shape, vanilla, tex_roots):
                 err(f"{what}: head is {s}, vanilla is {vs}: vanilla hair, beards and Player Model Lib faces won't fit")
     for code, t in (shape.get("textures") or {}).items():
         exists(t, "textures", ".png", tex_roots, f"{what} shape texture '{code}'")
+
+
+def check_overlay_targets(pw, part, model, shape_roots, tex_roots):
+    """Player Model Lib blends a texture part over its target pixel for pixel, without resizing: every shape it
+    targets must give the target texture code a texture of the same size as the part's own textures."""
+    from PIL import Image
+    sizes = set()
+    for v in part.get("variants", []):
+        ps = asset_path(v.get("texture", ""), "textures", ".png", tex_roots)[1]
+        if ps and os.path.exists(ps[0]):
+            sizes.add(Image.open(ps[0]).size)
+    code = part["textureTarget"]
+    byc = {p["code"]: p for p in model["SkinnableParts"]}
+    for t in part.get("targetSkinParts") or ["base"]:
+        shapes = []
+        if t == "base":
+            shapes = [model["ShapePath"]]
+        elif t in byc:
+            sp = byc[t]
+            for v in sp.get("variants", []):
+                shapes.append((v.get("shape") or {}).get("base") or sp.get("shapeTemplate", {}).get("base", "").replace("{code}", v["code"]))
+        for sh in shapes:
+            ps = asset_path(sh, "shapes", ".json", shape_roots)[1]
+            if not ps or not os.path.exists(ps[0]):
+                continue
+            tex = (load_json(ps[0]).get("textures") or {}).get(code)
+            if not tex:
+                continue
+            tp = asset_path(tex if ":" in tex else "game:" + tex, "textures", ".png", tex_roots)[1]
+            if tp and os.path.exists(tp[0]):
+                size = Image.open(tp[0]).size
+                bad = [s for s in sizes if s != size]
+                if bad:
+                    err(f"{pw}: target '{t}' shape {sh} has a {size[0]}x{size[1]} '{code}' texture but the part's "
+                        f"textures are {bad[0][0]}x{bad[0][1]} (Player Model Lib doesn't resize overlays)")
 
 
 def check_sound(loc, roots, what):
